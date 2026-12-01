@@ -1314,3 +1314,21 @@ ul.quick-points li + li,
 ul.detail-list li + li {
   margin-top: 3px !important;
 }
+
+
+/* Show bullets only in the About Us company highlights. */
+.about-mindfull ul.about-company-points {
+  list-style: disc outside !important;
+  margin: 12px 0 18px !important;
+  padding: 0 0 0 22px !important;
+}
+.about-mindfull ul.about-company-points li {
+  display: list-item !important;
+  margin: 0 0 7px !important;
+  padding: 0 !important;
+  line-height: 1.55 !important;
+}
+.about-mindfull ul.about-company-points li::marker {
+  color: var(--orange, #E8873A) !important;
+  font-size: 1em;
+}
