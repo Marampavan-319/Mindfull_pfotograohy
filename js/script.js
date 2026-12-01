@@ -224,7 +224,72 @@ document.addEventListener("click", event => {
   setTimeout(()=>{button.textContent=original;button.disabled=false;},1200);
 });
 
+
+function initHeroSlideshow() {
+  const slideshow = document.getElementById("heroSlideshow");
+  if (!slideshow) return;
+
+  const slides = [
+    { src: "assets/images/memories/dads-little-princess.jpg", alt: "A father sharing a special moment with his daughter" },
+    { src: "assets/images/memories/friends-forever.jpg", alt: "Friends enjoying time together" },
+    { src: "assets/images/memories/teachers-memories.jpg", alt: "A teacher helping students in a classroom" },
+    { src: "assets/images/memories/family-memories.jpg", alt: "A family spending time together" },
+    { src: "assets/images/memories/timeless-memories.jpg", alt: "Loved ones celebrating a special moment" },
+    { src: "assets/images/memories/department-chronicles.jpg", alt: "College friends celebrating a milestone" }
+  ];
+  const layers = [document.getElementById("heroSlideA"), document.getElementById("heroSlideB")];
+  const dots = Array.from(slideshow.querySelectorAll("[data-slide-to]"));
+  const counter = document.getElementById("heroSlideCounter");
+  const previous = document.getElementById("heroSlidePrev");
+  const next = document.getElementById("heroSlideNext");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let current = 0;
+  let activeLayer = 0;
+  let timer = null;
+
+  slides.slice(1).forEach(slide => { const image = new Image(); image.src = slide.src; });
+
+  function showSlide(index) {
+    current = (index + slides.length) % slides.length;
+    const incomingLayer = 1 - activeLayer;
+    layers[incomingLayer].src = slides[current].src;
+    layers[incomingLayer].alt = slides[current].alt;
+    layers[incomingLayer].removeAttribute("aria-hidden");
+    layers[activeLayer].setAttribute("aria-hidden", "true");
+    layers[incomingLayer].classList.add("is-active");
+    layers[activeLayer].classList.remove("is-active");
+    activeLayer = incomingLayer;
+    dots.forEach((dot, dotIndex) => {
+      const selected = dotIndex === current;
+      dot.classList.toggle("is-active", selected);
+      dot.setAttribute("aria-pressed", String(selected));
+    });
+    if (counter) counter.innerHTML = String(current + 1).padStart(2, "0") + " <span>—</span> " + String(slides.length).padStart(2, "0");
+  }
+
+  function stopTimer() {
+    if (timer) window.clearInterval(timer);
+    timer = null;
+  }
+  function startTimer() {
+    stopTimer();
+    if (!reduceMotion && !document.hidden) timer = window.setInterval(() => showSlide(current + 1), 4800);
+  }
+  previous.addEventListener("click", () => { showSlide(current - 1); startTimer(); });
+  next.addEventListener("click", () => { showSlide(current + 1); startTimer(); });
+  dots.forEach(dot => dot.addEventListener("click", () => { showSlide(Number(dot.dataset.slideTo)); startTimer(); }));
+  slideshow.addEventListener("mouseenter", stopTimer);
+  slideshow.addEventListener("mouseleave", startTimer);
+  slideshow.addEventListener("focusin", stopTimer);
+  slideshow.addEventListener("focusout", event => {
+    if (!slideshow.contains(event.relatedTarget)) startTimer();
+  });
+  document.addEventListener("visibilitychange", () => document.hidden ? stopTimer() : startTimer());
+  startTimer();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  initHeroSlideshow();
   const header = document.getElementById("siteHeader");
   const footer = document.getElementById("siteFooter");
   if (header) header.innerHTML = headerMarkup;
