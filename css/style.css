@@ -1212,6 +1212,19 @@ p,
 }
 
 
+/* Short, scannable information lists for quick reading. */
+.quick-points {
+  margin: 12px 0 18px;
+  padding-left: 20px;
+  color: var(--muted, #59635d);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.quick-points li { margin: 4px 0; padding-left: 3px; }
+.quick-points li::marker { color: var(--orange, #E8873A); }
+.section-heading > .quick-points { max-width: 360px; }
+.bond-note.quick-points { font-size: 13px; }
+
 /* FINAL GLOBAL OVERRIDE: every paragraph element is 16px on every screen. */
 p,
 p.intro,
