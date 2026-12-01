@@ -7,6 +7,16 @@ const productImages = {
   combo: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1000&q=85"
 };
 
+
+// Distinct imagery for each Family Memories package.
+const familyProductImages = {
+  mini: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1000&q=85",
+  memoryBox: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1000&q=85",
+  portrait: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=85",
+  generations: "https://images.unsplash.com/photo-1476231682828-37e571bc172f?auto=format&fit=crop&w=1000&q=85",
+  wall: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1000&q=85&sat=-35"
+};
+
 const products = [
   // Albums — catalogue page 2
   ...[
@@ -26,8 +36,8 @@ const products = [
   {id:"polaroid-20",category:"polaroids",type:"polaroid",name:"20 Polaroid Photos",price:null,priceLabel:"Included in selected combos",description:"A set of twenty Polaroid-style photo prints, listed as part of selected combo packages.",details:["Quantity: 20 Polaroid photos","Standalone price is not listed in the catalogue."],image:productImages.polaroid},
   // Combo collections — exactly two distinct products in each collection.
   // Prices below are illustrative catalogue prices; confirm with the business before accepting orders.
-  {id:"family-mini",category:"combos",type:"combo",group:"family",name:"Family Mini Moments",price:899,priceLabel:"₹899",description:"A cheerful starter set for a favourite family photograph and everyday memories.",details:["1 × 12 × 8 family photo frame","1 × 3-page personalised photo calendar","5 Polaroid-style photo prints","Best for a small family gift"],image:productImages.combo},
-  {id:"family-memories",category:"combos",type:"combo",group:"family",name:"Family Memory Box",price:2499,priceLabel:"₹2,499",description:"A fuller family keepsake set with an album, display frame and photo calendar.",details:["1 × 80-photo A4 album","1 × 12 × 18 family portrait frame","1 × 6-page personalised photo calendar","10 Polaroid-style photo prints","Best for birthdays and family celebrations"],image:productImages.combo},
+  {id:"family-mini",category:"combos",type:"combo",group:"family",name:"Family Mini Moments",price:899,priceLabel:"₹899",description:"A cheerful starter set for a favourite family photograph and everyday memories.",details:["1 × 12 × 8 family photo frame","1 × 3-page personalised photo calendar","5 Polaroid-style photo prints","Best for a small family gift"],image:familyProductImages.mini},
+  {id:"family-memories",category:"combos",type:"combo",group:"family",name:"Family Memory Box",price:2499,priceLabel:"₹2,499",description:"A fuller family keepsake set with an album, display frame and photo calendar.",details:["1 × 80-photo A4 album","1 × 12 × 18 family portrait frame","1 × 6-page personalised photo calendar","10 Polaroid-style photo prints","Best for birthdays and family celebrations"],image:familyProductImages.memoryBox},
 
   {id:"memory-starter-1",category:"combos",type:"combo",group:"occasion",name:"Memory Starter · Little Moments",price:749,priceLabel:"₹749",description:"A simple first keepsake set for a few favourite photographs.",details:["1 × 12 × 8 tabletop photo frame","1 × 3-page photo calendar","Personalise with your own photographs"],image:productImages.combo},
   {id:"memory-starter-2",category:"combos",type:"combo",group:"occasion",name:"Memory Starter · Everyday Stories",price:1099,priceLabel:"₹1,099",description:"A starter collection with extra photo prints to share and display.",details:["1 × 12 × 8 photo frame","1 × 3-page photo calendar","10 Polaroid-style photo prints","A thoughtful gift for a friend or family member"],image:productImages.combo},
@@ -51,9 +61,9 @@ const products = [
   {id:"my-gang-2",category:"combos",type:"combo",group:"friends",name:"My Gang · Squad Celebration",price:2199,priceLabel:"₹2,199",description:"A celebration pack for a whole squad, with multiple ways to display your memories.",details:["3 × 12 × 8 photo frames","1 × 3-page photo calendar","20 Polaroid-style group prints","Ideal for birthdays, reunions and farewells"],image:productImages.combo},
 
   // Additional distinct packages: each collection contains exactly five products.
-  {id:"family-portrait-story",category:"combos",type:"combo",group:"family",name:"Family Portrait Story",price:1399,priceLabel:"₹1,399",description:"A personalised display set for a favourite family portrait and the moments around it.",details:["1 × 12 × 18 family portrait frame","1 × 3-page photo calendar","10 Polaroid-style family prints","Personalise with your own photographs"],image:productImages.combo},
-  {id:"family-generations-album",category:"combos",type:"combo",group:"family",name:"Generations Keepsake Album",price:3199,priceLabel:"₹3,199",description:"A photo-led keepsake package for bringing family generations and celebrations together.",details:["1 × 100-photo A3 Premium album","1 × 12 × 8 tabletop frame","20 Polaroid-style family prints","Designed for family milestones and reunions"],image:productImages.combo},
-  {id:"family-wall-moments",category:"combos",type:"combo",group:"family",name:"Family Wall of Moments",price:1899,priceLabel:"₹1,899",description:"A coordinated set for displaying family photographs at home and keeping a few prints close.",details:["2 × 12 × 8 photo frames","1 × 6-page photo calendar","10 Polaroid-style prints","A mix of wall display and desk keepsakes"],image:productImages.combo},
+  {id:"family-portrait-story",category:"combos",type:"combo",group:"family",name:"Family Portrait Story",price:1399,priceLabel:"₹1,399",description:"A personalised display set for a favourite family portrait and the moments around it.",details:["1 × 12 × 18 family portrait frame","1 × 3-page photo calendar","10 Polaroid-style family prints","Personalise with your own photographs"],image:familyProductImages.portrait},
+  {id:"family-generations-album",category:"combos",type:"combo",group:"family",name:"Generations Keepsake Album",price:3199,priceLabel:"₹3,199",description:"A photo-led keepsake package for bringing family generations and celebrations together.",details:["1 × 100-photo A3 Premium album","1 × 12 × 8 tabletop frame","20 Polaroid-style family prints","Designed for family milestones and reunions"],image:familyProductImages.generations},
+  {id:"family-wall-moments",category:"combos",type:"combo",group:"family",name:"Family Wall of Moments",price:1899,priceLabel:"₹1,899",description:"A coordinated set for displaying family photographs at home and keeping a few prints close.",details:["2 × 12 × 8 photo frames","1 × 6-page photo calendar","10 Polaroid-style prints","A mix of wall display and desk keepsakes"],image:familyProductImages.wall},
 
   {id:"starter-first-frame",category:"combos",type:"combo",group:"occasion",name:"Memory Starter · First Frame",price:599,priceLabel:"₹599",description:"A simple first keepsake for one meaningful photograph and a few matching prints.",details:["1 × 12 × 8 photo frame","5 Polaroid-style photo prints","Choose a favourite photo for the frame","A compact starter gift"],image:productImages.combo},
   {id:"starter-photo-days",category:"combos",type:"combo",group:"occasion",name:"Memory Starter · Photo Days",price:1299,priceLabel:"₹1,299",description:"A small collection for turning everyday photographs into a calendar and shareable prints.",details:["1 × 6-page photo calendar","1 × 12 × 8 photo frame","15 Polaroid-style photo prints","Personalise with everyday moments"],image:productImages.combo},
