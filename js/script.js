@@ -95,12 +95,6 @@ function renderCategory() {
   };
   renderList(list);
   if (category === "combos") {
-    const requestedFilter = new URLSearchParams(location.search).get("filter");
-    if (requestedFilter) {
-      const requestedButton = document.querySelector('#comboFilters [data-filter="' + requestedFilter + '"]');
-      if (requestedButton) requestedButton.click();
-    }
-
     const filters = document.getElementById("comboFilters");
     filters?.addEventListener("click", event => {
       const button = event.target.closest("[data-filter]");
@@ -113,6 +107,12 @@ function renderCategory() {
       const filter = button.dataset.filter;
       renderList(list.filter(p => filter === "all" || getComboCollection(p) === filter));
     });
+
+    const requestedFilter = new URLSearchParams(location.search).get("filter");
+    if (requestedFilter) {
+      const requestedButton = document.querySelector('#comboFilters [data-filter="' + requestedFilter + '"]');
+      if (requestedButton) requestedButton.click();
+    }
   }
 }
 function renderProduct() {
