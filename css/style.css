@@ -1094,3 +1094,67 @@ body { background: #fff; }
     object-fit: contain;
   }
 }
+
+
+/* Combo collections layout — keep headings and filter buttons inside the page */
+.listing-section .container {
+  min-width: 0;
+}
+.listing-heading {
+  align-items: center;
+  flex-wrap: wrap;
+}
+.listing-heading h2 {
+  min-width: 0;
+  margin: 0;
+}
+.listing-heading p {
+  flex: 0 1 420px;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  line-height: 1.7;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+.combo-filter {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  margin: 0 0 24px;
+}
+.combo-filter .filter-button {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  white-space: normal;
+  line-height: 1.35;
+  text-align: center;
+}
+@media (max-width: 900px) {
+  .combo-filter {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .listing-heading p {
+    flex-basis: 100%;
+    text-align: left;
+  }
+  .combo-filter {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .combo-filter .filter-button {
+    padding: 10px 8px;
+    font-size: 10px;
+  }
+}
+@media (max-width: 360px) {
+  .combo-filter {
+    grid-template-columns: 1fr;
+  }
+}
