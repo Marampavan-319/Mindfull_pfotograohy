@@ -92,7 +92,7 @@ const products = [
 
 ];
 
-const headerMarkup = `<header class="site-header"><div class="container navbar"><a class="brand" href="index.html"><span class="brand-mark">M</span><span class="brand-copy"><strong>MINDFULL</strong><small>PHOTOGRAPHY</small></span></a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="primaryNav" aria-expanded="false"><span></span><span></span><span></span></button><nav class="nav-links" id="primaryNav"><a href="index.html">Home</a><a href="albums.html">Albums</a><a href="frames.html">Frames</a><a href="calendars.html">Calendars</a><a href="polaroids.html">Polaroids</a></nav><a class="cart-link" href="cart.html" aria-label="Shopping cart"><svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg><span id="cartCount">0</span></a><a class="header-cta" href="index.html#collections"><span class="header-cta-copy">Explore collections</span><span class="header-cta-icon" aria-hidden="true">↗</span></a></div></header>`;
+const headerMarkup = `<header class="site-header"><div class="container navbar"><a class="brand" href="index.html"><span class="brand-mark">M</span><span class="brand-copy"><strong>MINDFULL</strong><small>PHOTOGRAPHY</small></span></a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="primaryNav" aria-expanded="false"><span></span><span></span><span></span></button><nav class="nav-links" id="primaryNav"><a href="index.html">Home</a><a href="albums.html">Albums</a><a href="frames.html">Frames</a><a href="calendars.html">Calendars</a><a href="polaroids.html">Polaroids</a></nav><a class="cart-link" href="cart.html" aria-label="Shopping cart"><svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg><span id="cartCount">0</span></a><a class="header-cta" href="index.html#collections"><span class="header-cta-copy">Explore collections</span><span class="header-cta-icon" aria-hidden="true">↗</span></a><a class="header-account-link" id="headerAccountLink" href="auth.html?mode=signup">Sign up / Log in</a></div></header>`;
 const footerMarkup = `<footer class="site-footer"><div class="container footer-main"><div class="footer-brand"><a class="brand brand-footer" href="index.html"><span class="brand-mark">M</span><span class="brand-copy"><strong>MINDFULL</strong><small>PHOTOGRAPHY</small></span></a><p>Creating Smiles.<br>Preserving Relationships.</p></div><div class="footer-column"><h3>Explore</h3><a href="index.html">Home</a><a href="albums.html">Albums</a><a href="frames.html">Frames</a><a href="combos.html">Combo collections</a></div><div class="footer-column"><h3>More products</h3><a href="calendars.html">Calendars</a><a href="polaroids.html">Polaroids</a></div><div class="footer-column"><h3>Ordering</h3><p>Choose a product and prepare an enquiry from its details page. Official contact details can be connected when provided.</p></div></div><div class="container footer-bottom"><p>© <span id="currentYear"></span> MindFull Photography. All rights reserved.</p><p>Made for memories. ♡</p></div></footer>`;
 
 function productCard(product) {
@@ -267,19 +267,21 @@ function requireSignIn() {
   location.href = "auth.html?mode=signup&next=" + next;
 }
 function renderAccountBar() {
-  if (location.pathname.endsWith("auth.html") || document.querySelector(".account-fixed-bar")) return;
-  const signedIn = isSignedIn();
-  const bar = document.createElement("aside");
-  bar.className = "account-fixed-bar";
-  bar.innerHTML = signedIn
-    ? '<span>You are signed in · Enjoy shopping your favourite memories.</span><button type="button" id="signOutButton">Sign out</button>'
-    : '<span>Browsing as a guest? Explore freely — sign up to add products to your bag.</span><a href="auth.html?mode=signup">Sign up / Log in <b>→</b></a>';
-  document.body.appendChild(bar);
-  document.getElementById("signOutButton")?.addEventListener("click", () => {
-    localStorage.removeItem("mindfullSignedIn");
-    localStorage.removeItem("mindfullUserEmail");
-    location.reload();
-  });
+  const link = document.getElementById("headerAccountLink");
+  if (!link) return;
+  if (isSignedIn()) {
+    link.textContent = "Sign out";
+    link.href = "#signout";
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      localStorage.removeItem("mindfullSignedIn");
+      localStorage.removeItem("mindfullUserEmail");
+      location.reload();
+    });
+  } else {
+    link.textContent = "Sign up / Log in";
+    link.href = "auth.html?mode=signup";
+  }
 }
 function renderAuthPage() {
   const root = document.getElementById("authPage");
