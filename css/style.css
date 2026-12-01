@@ -1187,3 +1187,40 @@ body { padding-bottom: 0 !important; }
 .header-account-link:hover { background:var(--green-deep); color:#fff; }
 @media(max-width:900px) { .header-account-link { min-height:36px; padding:0 10px; font-size:10px; } }
 @media(max-width:700px) { .header-account-link { margin-left:auto; margin-right:8px; } }
+
+/* Improve readability: make paragraph copy comfortably readable across the site. */
+p {
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.auth-intro,
+.auth-demo-note,
+.auth-status {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.catalog-note {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.footer-column p {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+@media (max-width: 700px) {
+  p {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .auth-intro,
+  .auth-demo-note,
+  .catalog-note,
+  .footer-column p {
+    font-size: 13px;
+  }
+}
