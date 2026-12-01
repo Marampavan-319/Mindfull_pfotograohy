@@ -1179,3 +1179,11 @@ body { padding-bottom: 64px; }
 .auth-status { min-height:18px; color:#a34b36; font-size:12px; }
 .auth-demo-note { margin-top:22px; padding-top:16px; border-top:1px solid #e9ece6; font-size:10px; }
 @media(max-width:600px) { .account-fixed-bar { gap:8px; flex-direction:column; padding:9px 14px; font-size:10px; } .auth-section { padding:38px 0 60px; } .auth-card { padding:28px 22px; } body { padding-bottom:82px; } }
+
+/* Account access belongs in the fixed top navigation beside Explore Memories */
+body { padding-bottom: 0 !important; }
+.account-fixed-bar { display: none !important; }
+.header-account-link { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:0 15px; border:1px solid var(--green-deep); color:var(--green-deep); background:transparent; text-decoration:none; font-size:11px; font-weight:700; white-space:nowrap; transition:background .2s ease,color .2s ease; }
+.header-account-link:hover { background:var(--green-deep); color:#fff; }
+@media(max-width:900px) { .header-account-link { min-height:36px; padding:0 10px; font-size:10px; } }
+@media(max-width:700px) { .header-account-link { margin-left:auto; margin-right:8px; } }
