@@ -95,6 +95,12 @@ function renderCategory() {
   };
   renderList(list);
   if (category === "combos") {
+    const requestedFilter = new URLSearchParams(location.search).get("filter");
+    if (requestedFilter) {
+      const requestedButton = document.querySelector('#comboFilters [data-filter="' + requestedFilter + '"]');
+      if (requestedButton) requestedButton.click();
+    }
+
     const filters = document.getElementById("comboFilters");
     filters?.addEventListener("click", event => {
       const button = event.target.closest("[data-filter]");
