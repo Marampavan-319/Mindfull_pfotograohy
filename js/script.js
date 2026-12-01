@@ -144,6 +144,11 @@ function renderCategory() {
         item.setAttribute("aria-pressed", String(active));
       });
       const filter = button.dataset.filter;
+      // Keep the selected collection in the URL so refresh restores the right view.
+      const url = new URL(window.location.href);
+      if (filter === "all") url.searchParams.delete("filter");
+      else url.searchParams.set("filter", filter);
+      history.replaceState({}, "", url.pathname + url.search + url.hash);
       renderList(list.filter(p => filter === "all" || getComboCollection(p) === filter));
     });
 
