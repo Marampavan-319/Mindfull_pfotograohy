@@ -267,6 +267,8 @@ function initHeroSlideshow() {
     if (counter) counter.innerHTML = String(current + 1).padStart(2, "0") + " <span>—</span> " + String(slides.length).padStart(2, "0");
   }
 
+  showSlide(0);
+
   function stopTimer() {
     if (timer) window.clearInterval(timer);
     timer = null;
