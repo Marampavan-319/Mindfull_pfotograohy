@@ -157,6 +157,7 @@ function renderProduct() {
   root.innerHTML = `<a class="back-link" href="${product.category}.html">← Back to ${product.category === "combos" ? "combo collections" : product.category}</a><div class="detail-grid"><div class="detail-image"><img src="${product.image || productImages[product.type] || productImages.combo}" alt="${product.name}"></div><div class="detail-copy"><p class="eyebrow">${product.category.toUpperCase()}</p><h1>${product.name}</h1><p class="detail-price">${price}</p><p class="detail-description">${product.description}</p><h2>What's included</h2><ul class="detail-list">${product.details.map(line => `<li>${line}</li>`).join("")}</ul><div class="detail-actions"><button class="button button-dark" id="addDetailCart" type="button">Add to bag +</button><button class="button button-gold" id="showEnquiry" type="button">Enquire about this <span>→</span></button></div><p class="catalog-note">This is a catalogue enquiry preview. Submitting an actual order requires the business's official contact or order system.</p></div></div><section class="enquiry-panel" id="enquiryPanel" hidden><div><p class="eyebrow">LET'S MAKE IT YOURS</p><h2>Prepare your enquiry</h2><p>Enter your details and create a message about this product. You can copy it and send it through the business's official contact channel.</p></div><form id="enquiryForm"><label for="customerName">Your name</label><input id="customerName" name="customerName" required placeholder="Enter your name"><label for="customerPhone">Phone number</label><input id="customerPhone" name="customerPhone" required inputmode="tel" placeholder="Enter your phone number"><label for="customerNote">Additional details (optional)</label><textarea id="customerNote" name="customerNote" rows="3" placeholder="Customization, quantity or questions"></textarea><button class="button button-dark" type="submit">Prepare enquiry message</button></form><div class="prepared-message" id="preparedMessage" hidden><label for="messageOutput">Your enquiry message</label><textarea id="messageOutput" rows="7" readonly></textarea><button class="button button-gold" id="copyEnquiry" type="button">Copy enquiry</button><p id="copyStatus" class="catalog-note" aria-live="polite"></p></div></section>`;
   document.getElementById("addDetailCart").addEventListener("click", () => { addToCart(product.id); document.getElementById("addDetailCart").textContent = "Added to bag ✓"; });
   document.getElementById("showEnquiry").addEventListener("click", () => {
+    if (!isSignedIn()) { requireSignIn(); return; }
     const panel = document.getElementById("enquiryPanel");
     panel.hidden = false;
     panel.scrollIntoView({behavior:"smooth",block:"start"});
@@ -191,6 +192,7 @@ function saveCart(cart) {
   updateCartCount();
 }
 function addToCart(productId) {
+  if (!isSignedIn()) { requireSignIn(); return; }
   const product = products.find(item => item.id === productId);
   if (!product) return;
   const cart = readCart();
@@ -211,6 +213,7 @@ function renderTrustStrip() {
 function renderCart() {
   const root = document.getElementById("cartPage");
   if (!root) return;
+  if (!isSignedIn()) { root.innerHTML = `<div class="empty-state"><p class="eyebrow">MEMBERS CHECKOUT</p><h1>Sign in to continue.</h1><p>You can browse every product as a guest. Create an account or sign in to add keepsakes to your bag and prepare an order enquiry.</p><a class="button button-dark" href="auth.html?mode=signup&next=cart.html">Sign up to continue →</a></div>`; return; }
   const cart = readCart();
   const items = cart.map(item => ({...item, product:products.find(p => p.id === item.id)})).filter(item => item.product);
   if (!items.length) {
@@ -246,6 +249,7 @@ function renderCart() {
 document.addEventListener("click", event => {
   const button=event.target.closest("[data-add-cart]");
   if (!button) return;
+  if (!isSignedIn()) { requireSignIn(); return; }
   addToCart(button.dataset.addCart);
   const original=button.textContent;
   button.textContent="Added ✓";
@@ -254,12 +258,91 @@ document.addEventListener("click", event => {
 });
 
 
+
+function isSignedIn() {
+  return localStorage.getItem("mindfullSignedIn") === "true";
+}
+function requireSignIn() {
+  const next = encodeURIComponent(location.pathname.split("/").pop() + location.search);
+  location.href = "auth.html?mode=signup&next=" + next;
+}
+function renderAccountBar() {
+  if (location.pathname.endsWith("auth.html") || document.querySelector(".account-fixed-bar")) return;
+  const signedIn = isSignedIn();
+  const bar = document.createElement("aside");
+  bar.className = "account-fixed-bar";
+  bar.innerHTML = signedIn
+    ? '<span>You are signed in · Enjoy shopping your favourite memories.</span><button type="button" id="signOutButton">Sign out</button>'
+    : '<span>Browsing as a guest? Explore freely — sign up to add products to your bag.</span><a href="auth.html?mode=signup">Sign up / Log in <b>→</b></a>';
+  document.body.appendChild(bar);
+  document.getElementById("signOutButton")?.addEventListener("click", () => {
+    localStorage.removeItem("mindfullSignedIn");
+    localStorage.removeItem("mindfullUserEmail");
+    location.reload();
+  });
+}
+function renderAuthPage() {
+  const root = document.getElementById("authPage");
+  if (!root) return;
+  const params = new URLSearchParams(location.search);
+  const next = params.get("next") || "index.html";
+  const initialMode = params.get("mode") === "login" ? "login" : "signup";
+  root.innerHTML = `<div class="auth-card">
+    <a class="auth-back" href="index.html">← Back to browsing</a>
+    <p class="eyebrow">WELCOME TO MINDFULL</p><h1 id="authTitle">${initialMode === "signup" ? "Make room for memories." : "Welcome back."}</h1>
+    <p class="auth-intro" id="authIntro">${initialMode === "signup" ? "Create an account to add keepsakes to your bag and prepare an order enquiry." : "Sign in to continue shopping your favourite keepsakes."}</p>
+    <div class="auth-tabs"><button type="button" data-auth-mode="signup" class="${initialMode === "signup" ? "active" : ""}">Sign up</button><button type="button" data-auth-mode="login" class="${initialMode === "login" ? "active" : ""}">Log in</button></div>
+    <form id="accountForm">
+      <label for="accountName" id="accountNameLabel" ${initialMode === "login" ? "hidden" : ""}>Your name</label>
+      <input id="accountName" name="name" autocomplete="name" placeholder="Enter your name" ${initialMode === "login" ? "hidden" : "required"}>
+      <label for="accountEmail">Email address</label><input id="accountEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <label for="accountPassword">Password</label><input id="accountPassword" name="password" type="password" minlength="6" autocomplete="${initialMode === "signup" ? "new-password" : "current-password"}" placeholder="At least 6 characters" required>
+      <button class="button button-dark auth-submit" type="submit" id="authSubmit">${initialMode === "signup" ? "Create account →" : "Log in →"}</button>
+      <p class="auth-status" id="authStatus" aria-live="polite"></p>
+    </form>
+    <p class="auth-demo-note">Account access on this preview is demo-only and stored in this browser. Connect a secure authentication service before accepting real customer accounts or orders.</p>
+  </div>`;
+  let mode = initialMode;
+  const form = document.getElementById("accountForm");
+  const setMode = nextMode => {
+    mode = nextMode;
+    const signup = mode === "signup";
+    document.querySelectorAll("[data-auth-mode]").forEach(button => button.classList.toggle("active", button.dataset.authMode === mode));
+    document.getElementById("accountTitle");
+    document.getElementById("authTitle").textContent = signup ? "Make room for memories." : "Welcome back.";
+    document.getElementById("authIntro").textContent = signup ? "Create an account to add keepsakes to your bag and prepare an order enquiry." : "Sign in to continue shopping your favourite keepsakes.";
+    document.getElementById("accountNameLabel").hidden = !signup;
+    document.getElementById("accountName").hidden = !signup;
+    document.getElementById("accountName").required = signup;
+    document.getElementById("accountPassword").autocomplete = signup ? "new-password" : "current-password";
+    document.getElementById("authSubmit").textContent = signup ? "Create account →" : "Log in →";
+    document.getElementById("authStatus").textContent = "";
+  };
+  document.querySelectorAll("[data-auth-mode]").forEach(button => button.addEventListener("click", () => setMode(button.dataset.authMode)));
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const email = document.getElementById("accountEmail").value.trim().toLowerCase();
+    const password = document.getElementById("accountPassword").value;
+    if (password.length < 6) return;
+    if (mode === "signup") {
+      localStorage.setItem("mindfullUserEmail", email);
+    } else if (localStorage.getItem("mindfullUserEmail") !== email) {
+      document.getElementById("authStatus").textContent = "No demo account found for this email. Please sign up first.";
+      return;
+    }
+    localStorage.setItem("mindfullSignedIn", "true");
+    location.href = next;
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const header = document.getElementById("siteHeader");
   const footer = document.getElementById("siteFooter");
   if (header) header.innerHTML = headerMarkup;
   if (footer) footer.innerHTML = footerMarkup;
   renderTrustStrip();
+  renderAccountBar();
+  renderAuthPage();
   updateCartCount();
   const menuToggle = document.getElementById("menuToggle");
   const primaryNav = document.getElementById("primaryNav");
