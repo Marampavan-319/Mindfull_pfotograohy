@@ -1287,3 +1287,39 @@ p.auth-status,
     line-height: 1.75 !important;
   }
 }
+
+
+/* Bullet-list spacing and dot alignment — final override */
+ul.quick-points,
+ul.detail-list {
+  list-style: none !important;
+  margin: 5px 0 12px !important;
+  padding: 0 !important;
+}
+ul.quick-points li,
+ul.detail-list li {
+  position: relative !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 1px 0 1px 16px !important;
+  line-height: 1.35 !important;
+}
+ul.quick-points li::marker,
+ul.detail-list li::marker {
+  content: "" !important;
+}
+ul.quick-points li::before,
+ul.detail-list li::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 2px !important;
+  top: .72em !important;
+  width: 5px !important;
+  height: 5px !important;
+  border-radius: 50% !important;
+  background: var(--orange, #E8873A) !important;
+}
+ul.quick-points li + li,
+ul.detail-list li + li {
+  margin-top: 2px !important;
+}
