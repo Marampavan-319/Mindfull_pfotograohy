@@ -230,8 +230,8 @@ function initHeroSlideshow() {
   if (!slideshow) return;
 
   const slides = [
-    { src: "assets/images/memories/dads-little-princess.jpg", alt: "A father sharing a special moment with his daughter" },
     { src: "assets/images/memories/friends-forever.jpg", alt: "Friends enjoying time together" },
+    { src: "assets/images/memories/dads-little-princess.jpg", alt: "A father sharing a special moment with his daughter" },
     { src: "assets/images/memories/teachers-memories.jpg", alt: "A teacher helping students in a classroom" },
     { src: "assets/images/memories/family-memories.jpg", alt: "A family spending time together" },
     { src: "assets/images/memories/timeless-memories.jpg", alt: "Loved ones celebrating a special moment" },
