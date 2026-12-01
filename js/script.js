@@ -64,11 +64,11 @@ const products = [
   {id:"my-gang-6",category:"combos",type:"combo",group:"friends",name:"My Gang · Combo 6",price:null,priceLabel:"Price on request",description:"A Journey Book and large frame keepsake.",details:["12 × 18 frame","Journey Book","Price on request"],image:productImages.combo}
 ];
 
-const headerMarkup = `<header class="site-header"><div class="container navbar"><a class="brand" href="index.html"><span class="brand-mark">M</span><span class="brand-copy"><strong>MINDFULL</strong><small>PHOTOGRAPHY</small></span></a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="primaryNav" aria-expanded="false"><span></span><span></span><span></span></button><nav class="nav-links" id="primaryNav"><a href="index.html">Home</a><a href="albums.html">Albums</a><a href="frames.html">Frames</a><a href="calendars.html">Calendars</a><a href="polaroids.html">Polaroids</a><a href="combos.html">Combos</a></nav><a class="header-cta" href="combos.html">Explore collections <span>↗</span></a></div></header>`;
+const headerMarkup = `<header class="site-header"><div class="container navbar"><a class="brand" href="index.html"><span class="brand-mark">M</span><span class="brand-copy"><strong>MINDFULL</strong><small>PHOTOGRAPHY</small></span></a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="primaryNav" aria-expanded="false"><span></span><span></span><span></span></button><nav class="nav-links" id="primaryNav"><a href="index.html">Home</a><a href="albums.html">Albums</a><a href="frames.html">Frames</a><a href="calendars.html">Calendars</a><a href="polaroids.html">Polaroids</a><a href="combos.html">Combos</a></nav><a class="cart-link" href="cart.html" aria-label="Shopping cart">Bag <span id="cartCount">0</span></a><a class="header-cta" href="combos.html">Explore collections <span>↗</span></a></div></header>`;
 const footerMarkup = `<footer class="site-footer"><div class="container footer-main"><div class="footer-brand"><a class="brand brand-footer" href="index.html"><span class="brand-mark">M</span><span class="brand-copy"><strong>MINDFULL</strong><small>PHOTOGRAPHY</small></span></a><p>Creating Smiles.<br>Preserving Relationships.</p></div><div class="footer-column"><h3>Explore</h3><a href="index.html">Home</a><a href="albums.html">Albums</a><a href="frames.html">Frames</a><a href="combos.html">Combo collections</a></div><div class="footer-column"><h3>More products</h3><a href="calendars.html">Calendars</a><a href="polaroids.html">Polaroids</a></div><div class="footer-column"><h3>Ordering</h3><p>Choose a product and prepare an enquiry from its details page. Official contact details can be connected when provided.</p></div></div><div class="container footer-bottom"><p>© <span id="currentYear"></span> MindFull Photography. All rights reserved.</p><p>Made for memories. ♡</p></div></footer>`;
 
 function productCard(product) {
-  return `<article class="product-card"><a class="product-image" href="product.html?id=${encodeURIComponent(product.id)}"><img src="${product.image || productImages[product.type] || productImages.combo}" alt="${product.name}"><span class="product-label">${product.type === "combo" ? "COMBO COLLECTION" : product.category.toUpperCase()}</span></a><div class="product-details"><p class="product-category">${product.category.toUpperCase()}</p><h3>${product.name}</h3><div class="product-meta"><strong>${product.priceLabel}</strong><a href="product.html?id=${encodeURIComponent(product.id)}">View details <span>↗</span></a></div></div></article>`;
+  return `<article class="product-card"><a class="product-image" href="product.html?id=${encodeURIComponent(product.id)}"><img src="${product.image || productImages[product.type] || productImages.combo}" alt="${product.name}"><span class="product-label">${product.type === "combo" ? "COMBO COLLECTION" : product.category.toUpperCase()}</span></a><div class="product-details"><p class="product-category">${product.category.toUpperCase()}</p><h3>${product.name}</h3><div class="product-meta"><strong>${product.priceLabel}</strong><a href="product.html?id=${encodeURIComponent(product.id)}">View details <span>↗</span></a></div><button class="add-cart-button" type="button" data-add-cart="${product.id}">Add to bag +</button></div></article>`;
 }
 function getComboCollection(product) {
   if (product.id.startsWith("family-") || product.id.startsWith("daddys-") || product.id.startsWith("dads-") || product.id.startsWith("moms-")) return "family";
@@ -119,7 +119,8 @@ function renderProduct() {
     return;
   }
   const price = product.priceLabel;
-  root.innerHTML = `<a class="back-link" href="${product.category}.html">← Back to ${product.category === "combos" ? "combo collections" : product.category}</a><div class="detail-grid"><div class="detail-image"><img src="${product.image || productImages[product.type] || productImages.combo}" alt="${product.name}"></div><div class="detail-copy"><p class="eyebrow">${product.category.toUpperCase()}</p><h1>${product.name}</h1><p class="detail-price">${price}</p><p class="detail-description">${product.description}</p><h2>What's included</h2><ul class="detail-list">${product.details.map(line => `<li>${line}</li>`).join("")}</ul><button class="button button-gold" id="showEnquiry" type="button">Enquire / Order <span>→</span></button><p class="catalog-note">This is a catalogue enquiry preview. Submitting an actual order requires the business's official contact or order system.</p></div></div><section class="enquiry-panel" id="enquiryPanel" hidden><div><p class="eyebrow">LET'S MAKE IT YOURS</p><h2>Prepare your enquiry</h2><p>Enter your details and create a message about this product. You can copy it and send it through the business's official contact channel.</p></div><form id="enquiryForm"><label for="customerName">Your name</label><input id="customerName" name="customerName" required placeholder="Enter your name"><label for="customerPhone">Phone number</label><input id="customerPhone" name="customerPhone" required inputmode="tel" placeholder="Enter your phone number"><label for="customerNote">Additional details (optional)</label><textarea id="customerNote" name="customerNote" rows="3" placeholder="Customization, quantity or questions"></textarea><button class="button button-dark" type="submit">Prepare enquiry message</button></form><div class="prepared-message" id="preparedMessage" hidden><label for="messageOutput">Your enquiry message</label><textarea id="messageOutput" rows="7" readonly></textarea><button class="button button-gold" id="copyEnquiry" type="button">Copy enquiry</button><p id="copyStatus" class="catalog-note" aria-live="polite"></p></div></section>`;
+  root.innerHTML = `<a class="back-link" href="${product.category}.html">← Back to ${product.category === "combos" ? "combo collections" : product.category}</a><div class="detail-grid"><div class="detail-image"><img src="${product.image || productImages[product.type] || productImages.combo}" alt="${product.name}"></div><div class="detail-copy"><p class="eyebrow">${product.category.toUpperCase()}</p><h1>${product.name}</h1><p class="detail-price">${price}</p><p class="detail-description">${product.description}</p><h2>What's included</h2><ul class="detail-list">${product.details.map(line => `<li>${line}</li>`).join("")}</ul><div class="detail-actions"><button class="button button-dark" id="addDetailCart" type="button">Add to bag +</button><button class="button button-gold" id="showEnquiry" type="button">Enquire about this <span>→</span></button></div><p class="catalog-note">This is a catalogue enquiry preview. Submitting an actual order requires the business's official contact or order system.</p></div></div><section class="enquiry-panel" id="enquiryPanel" hidden><div><p class="eyebrow">LET'S MAKE IT YOURS</p><h2>Prepare your enquiry</h2><p>Enter your details and create a message about this product. You can copy it and send it through the business's official contact channel.</p></div><form id="enquiryForm"><label for="customerName">Your name</label><input id="customerName" name="customerName" required placeholder="Enter your name"><label for="customerPhone">Phone number</label><input id="customerPhone" name="customerPhone" required inputmode="tel" placeholder="Enter your phone number"><label for="customerNote">Additional details (optional)</label><textarea id="customerNote" name="customerNote" rows="3" placeholder="Customization, quantity or questions"></textarea><button class="button button-dark" type="submit">Prepare enquiry message</button></form><div class="prepared-message" id="preparedMessage" hidden><label for="messageOutput">Your enquiry message</label><textarea id="messageOutput" rows="7" readonly></textarea><button class="button button-gold" id="copyEnquiry" type="button">Copy enquiry</button><p id="copyStatus" class="catalog-note" aria-live="polite"></p></div></section>`;
+  document.getElementById("addDetailCart").addEventListener("click", () => { addToCart(product.id); document.getElementById("addDetailCart").textContent = "Added to bag ✓"; });
   document.getElementById("showEnquiry").addEventListener("click", () => {
     const panel = document.getElementById("enquiryPanel");
     panel.hidden = false;
@@ -145,11 +146,81 @@ function renderProduct() {
     catch { output.select(); document.execCommand("copy"); document.getElementById("copyStatus").textContent = "Select and copy the enquiry message."; }
   });
 }
+
+function readCart() {
+  try { return JSON.parse(localStorage.getItem("mindfullCart") || "[]"); }
+  catch { return []; }
+}
+function saveCart(cart) {
+  localStorage.setItem("mindfullCart", JSON.stringify(cart));
+  updateCartCount();
+}
+function addToCart(productId) {
+  const product = products.find(item => item.id === productId);
+  if (!product) return;
+  const cart = readCart();
+  const existing = cart.find(item => item.id === productId);
+  if (existing) existing.quantity += 1;
+  else cart.push({id:product.id, quantity:1});
+  saveCart(cart);
+}
+function updateCartCount() {
+  const count = readCart().reduce((sum,item) => sum + item.quantity, 0);
+  document.querySelectorAll("#cartCount").forEach(node => node.textContent = count);
+}
+function renderTrustStrip() {
+  const hero = document.querySelector(".page-hero");
+  if (!hero || document.querySelector(".trust-strip")) return;
+  hero.insertAdjacentHTML("afterend", `<section class="trust-strip"><div class="container trust-strip-grid"><div><strong>15+ years</strong><span>Photography experience</span></div><div><strong>Made for memories</strong><span>Albums, frames and keepsakes</span></div><div><strong>Clear catalogue</strong><span>Product details and listed prices</span></div><div><strong>Personal enquiry</strong><span>Ask before confirming your order</span></div></div></section>`);
+}
+function renderCart() {
+  const root = document.getElementById("cartPage");
+  if (!root) return;
+  const cart = readCart();
+  const items = cart.map(item => ({...item, product:products.find(p => p.id === item.id)})).filter(item => item.product);
+  if (!items.length) {
+    root.innerHTML = `<div class="empty-state"><p class="eyebrow">YOUR KEEPSAKES</p><h1>Your bag is waiting for a memory.</h1><p>Explore the collections and add something meaningful.</p><a class="button button-dark" href="combos.html">Explore collections →</a></div>`;
+    return;
+  }
+  const total = items.reduce((sum,item) => sum + (item.product.price == null ? 0 : item.product.price * item.quantity), 0);
+  const hasUnpriced = items.some(item => item.product.price == null);
+  root.innerHTML = `<div class="cart-layout"><div><div class="listing-heading"><h1>Your shopping bag</h1><p>${items.reduce((n,item)=>n+item.quantity,0)} item(s)</p></div><div class="cart-items">${items.map(({product,quantity}) => `<article class="cart-item"><img src="${product.image || productImages[product.type] || productImages.combo}" alt="${product.name}"><div class="cart-item-copy"><p class="product-category">${product.category.toUpperCase()}</p><h2>${product.name}</h2><strong>${product.priceLabel}</strong><div class="quantity-control"><button type="button" data-quantity="${product.id}" data-change="-1" aria-label="Decrease quantity">−</button><span>${quantity}</span><button type="button" data-quantity="${product.id}" data-change="1" aria-label="Increase quantity">+</button><button class="remove-item" type="button" data-remove="${product.id}">Remove</button></div></div><a class="cart-view-link" href="product.html?id=${encodeURIComponent(product.id)}">Details ↗</a></article>`).join("")}</div></div><aside class="cart-summary"><p class="eyebrow">ORDER SUMMARY</p><h2>Estimated total</h2><strong class="cart-total">₹${total.toLocaleString("en-IN")}</strong>${hasUnpriced ? '<p class="catalog-note">Some selected items have a price that must be confirmed. The displayed total excludes those items.</p>' : ''}<p class="catalog-note">This is a request preview, not a confirmed purchase. The business will confirm availability, final pricing and next steps.</p><button class="button button-gold" id="prepareOrder" type="button">Prepare order enquiry →</button><a class="continue-link" href="combos.html">Continue exploring</a></aside></div><section class="checkout-panel" id="checkoutPanel" hidden><div><p class="eyebrow">ONE LAST STEP</p><h2>Prepare your order enquiry</h2><p>Share your contact details to create a message you can copy and send to the business through its official channel.</p></div><form id="checkoutForm"><label for="orderName">Your name</label><input id="orderName" required placeholder="Enter your name"><label for="orderPhone">Phone number</label><input id="orderPhone" required inputmode="tel" placeholder="Enter your phone number"><label for="orderNotes">Special instructions (optional)</label><textarea id="orderNotes" rows="3" placeholder="Photo preferences, quantities or questions"></textarea><button class="button button-dark" type="submit">Create order enquiry</button></form><div class="order-message" id="orderMessage" hidden><label for="orderOutput">Your order enquiry</label><textarea id="orderOutput" rows="12" readonly></textarea><button class="button button-gold" id="copyOrder" type="button">Copy order enquiry</button><p id="orderCopyStatus" class="catalog-note" aria-live="polite"></p></div></section>`;
+  root.querySelectorAll("[data-quantity]").forEach(button => button.addEventListener("click", () => {
+    const next = readCart().map(item => item.id === button.dataset.quantity ? {...item,quantity:item.quantity + Number(button.dataset.change)} : item).filter(item => item.quantity > 0);
+    saveCart(next); renderCart();
+  }));
+  root.querySelectorAll("[data-remove]").forEach(button => button.addEventListener("click", () => { saveCart(readCart().filter(item => item.id !== button.dataset.remove)); renderCart(); }));
+  document.getElementById("prepareOrder").addEventListener("click", () => { const panel=document.getElementById("checkoutPanel"); panel.hidden=false; panel.scrollIntoView({behavior:"smooth",block:"start"}); });
+  document.getElementById("checkoutForm").addEventListener("submit", event => {
+    event.preventDefault();
+    const orderItems = items.map(({product,quantity}) => `• ${product.name} × ${quantity} — ${product.priceLabel}`).join("\\n");
+    const message = [ "Hello MindFull Photography, I would like to enquire about this order:", orderItems, "Estimated priced subtotal: ₹" + total.toLocaleString("en-IN"), "Name: " + document.getElementById("orderName").value, "Phone: " + document.getElementById("orderPhone").value, "Notes: " + (document.getElementById("orderNotes").value || "None"), "Please confirm final price, availability and ordering details." ].join("\\n");
+    document.getElementById("orderOutput").value=message;
+    document.getElementById("orderMessage").hidden=false;
+  });
+  document.getElementById("copyOrder").addEventListener("click", async () => {
+    const output=document.getElementById("orderOutput");
+    try { await navigator.clipboard.writeText(output.value); document.getElementById("orderCopyStatus").textContent="Order enquiry copied. Send it through the official business contact channel."; }
+    catch { output.select(); document.execCommand("copy"); document.getElementById("orderCopyStatus").textContent="Select and copy the order enquiry."; }
+  });
+}
+document.addEventListener("click", event => {
+  const button=event.target.closest("[data-add-cart]");
+  if (!button) return;
+  addToCart(button.dataset.addCart);
+  const original=button.textContent;
+  button.textContent="Added ✓";
+  button.disabled=true;
+  setTimeout(()=>{button.textContent=original;button.disabled=false;},1200);
+});
+
 document.addEventListener("DOMContentLoaded", () => {
   const header = document.getElementById("siteHeader");
   const footer = document.getElementById("siteFooter");
   if (header) header.innerHTML = headerMarkup;
   if (footer) footer.innerHTML = footerMarkup;
+  renderTrustStrip();
+  updateCartCount();
   const menuToggle = document.getElementById("menuToggle");
   const primaryNav = document.getElementById("primaryNav");
   if (menuToggle && primaryNav) {
@@ -164,4 +235,5 @@ document.addEventListener("DOMContentLoaded", () => {
   if (year) year.textContent = new Date().getFullYear();
   renderCategory();
   renderProduct();
+  renderCart();
 });
