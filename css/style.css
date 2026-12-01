@@ -1066,3 +1066,39 @@ body { background: #fff; }
 @media (max-width: 420px) {
   .collection-memory-grid { grid-template-columns: 1fr; }
 }
+
+
+/* Image proportion correction: keep homepage photography natural, never stretched */
+.hero {
+  min-height: 0;
+  align-items: stretch;
+}
+.hero-visual {
+  height: clamp(390px, 43vw, 590px);
+  min-height: 0;
+}
+.hero-visual .hero-slide {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.collection-card img,
+.bond-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+@media (max-width: 700px) {
+  .hero-visual {
+    height: 390px;
+    min-height: 390px;
+  }
+  .collection-card img,
+  .bond-card img {
+    aspect-ratio: 4 / 3;
+  }
+}
