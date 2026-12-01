@@ -70,21 +70,42 @@ const footerMarkup = `<footer class="site-footer"><div class="container footer-m
 function productCard(product) {
   return `<article class="product-card"><a class="product-image" href="product.html?id=${encodeURIComponent(product.id)}"><img src="${product.image || productImages[product.type] || productImages.combo}" alt="${product.name}"><span class="product-label">${product.type === "combo" ? "COMBO COLLECTION" : product.category.toUpperCase()}</span></a><div class="product-details"><p class="product-category">${product.category.toUpperCase()}</p><h3>${product.name}</h3><div class="product-meta"><strong>${product.priceLabel}</strong><a href="product.html?id=${encodeURIComponent(product.id)}">View details <span>↗</span></a></div></div></article>`;
 }
+function getComboCollection(product) {
+  if (product.id.startsWith("family-") || product.id.startsWith("daddys-") || product.id.startsWith("dads-") || product.id.startsWith("moms-")) return "family";
+  if (product.id.startsWith("memory-starter-")) return "memory-starter";
+  if (product.id.startsWith("friends-forever-")) return "friends-forever";
+  if (product.id.startsWith("teachers-memories-")) return "teachers-memories";
+  if (product.id.startsWith("timeless-")) return "timeless";
+  if (product.id.startsWith("department-")) return "department";
+  if (product.id.startsWith("signature-")) return "signature";
+  if (product.id.startsWith("my-gang-")) return "my-gang";
+  return "other";
+}
+
 function renderCategory() {
   const filename = location.pathname.split("/").pop() || "index.html";
   const category = filename.replace(".html", "");
   const target = document.getElementById("categoryProducts");
   if (!target) return;
   const list = products.filter(p => p.category === category);
-  target.innerHTML = list.map(productCard).join("") || "<p>No products are listed in this category yet.</p>";
+  const count = document.getElementById("catalogCount");
+  const renderList = items => {
+    target.innerHTML = items.map(productCard).join("") || '<div class="empty-state"><h2>No products found</h2><p>Try another collection filter.</p></div>';
+    if (count) count.textContent = "Showing " + items.length + " of " + list.length + " catalogue options";
+  };
+  renderList(list);
   if (category === "combos") {
     const filters = document.getElementById("comboFilters");
     filters?.addEventListener("click", event => {
       const button = event.target.closest("[data-filter]");
       if (!button) return;
-      filters.querySelectorAll("button").forEach(item => item.classList.toggle("active", item === button));
+      filters.querySelectorAll("button").forEach(item => {
+        const active = item === button;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
       const filter = button.dataset.filter;
-      target.innerHTML = products.filter(p => p.category === "combos" && (filter === "all" || p.group === filter)).map(productCard).join("");
+      renderList(list.filter(p => filter === "all" || getComboCollection(p) === filter));
     });
   }
 }
