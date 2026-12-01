@@ -1032,3 +1032,37 @@ body { background: #fff; }
 @media (prefers-reduced-motion: reduce) {
   .hero-visual .hero-slide { transition: none; transform: none; }
 }
+
+
+/* Memory-led collections inside Explore Our Collections */
+.collection-memory-heading {
+  margin: 58px 0 26px;
+  padding-top: 34px;
+  border-top: 1px solid #e7e9e3;
+}
+.collection-memory-heading h3 {
+  margin: 7px 0 5px;
+  color: var(--green-deep);
+  font: 400 clamp(27px, 3vw, 38px)/1.2 var(--serif);
+}
+.collection-memory-heading h3 em {
+  color: var(--coral);
+  font-weight: 400;
+}
+.collection-memory-heading > p:last-child {
+  color: var(--muted);
+  font-size: 12px;
+}
+.collection-memory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px 22px;
+  align-items: start;
+}
+@media (max-width: 700px) {
+  .collection-memory-heading { margin-top: 42px; }
+  .collection-memory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 25px 14px; }
+}
+@media (max-width: 420px) {
+  .collection-memory-grid { grid-template-columns: 1fr; }
+}
