@@ -1212,16 +1212,26 @@ p,
 }
 
 
-/* Short, scannable information lists for quick reading. */
+/* Compact bullet lists: tight spacing, aligned dots and readable text. */
 .quick-points {
-  margin: 12px 0 18px;
-  padding-left: 20px;
+  list-style: disc outside;
+  margin: 8px 0 14px;
+  padding: 0 0 0 18px;
   color: var(--muted, #59635d);
   font-size: 15px;
-  line-height: 1.65;
+  line-height: 1.45;
 }
-.quick-points li { margin: 4px 0; padding-left: 3px; }
-.quick-points li::marker { color: var(--orange, #E8873A); }
+.quick-points li {
+  display: list-item;
+  margin: 0 0 3px;
+  padding: 0;
+  line-height: 1.45;
+}
+.quick-points li:last-child { margin-bottom: 0; }
+.quick-points li::marker {
+  color: var(--orange, #E8873A);
+  font-size: .85em;
+}
 .section-heading > .quick-points { max-width: 360px; }
 .bond-note.quick-points { font-size: 13px; }
 
