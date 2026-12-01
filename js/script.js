@@ -100,6 +100,7 @@ function productCard(product) {
   return `<article class="product-card"><a class="product-image" href="product.html?id=${encodeURIComponent(product.id)}"><img src="${product.image || productImages[product.type] || productImages.combo}" alt="${product.name}"><span class="product-label">${product.type === "combo" ? "COMBO COLLECTION" : product.category.toUpperCase()}</span></a><div class="product-details"><p class="product-category">${product.category.toUpperCase()}</p><h3>${product.name}</h3><div class="product-meta"><strong>${product.priceLabel}</strong><a href="product.html?id=${encodeURIComponent(product.id)}">View details <span>↗</span></a></div><button class="add-cart-button" type="button" data-add-cart="${product.id}">Add to bag +</button></div></article>`;
 }
 function getComboCollection(product) {
+  if (product.id.startsWith("dads-little-princess-")) return "dads-little-princess";
   if (product.id.startsWith("family-") || product.id.startsWith("daddys-") || product.id.startsWith("dads-") || product.id.startsWith("moms-")) return "family";
   if (product.id.startsWith("memory-starter-")) return "memory-starter";
   if (product.id.startsWith("friends-forever-")) return "friends-forever";
