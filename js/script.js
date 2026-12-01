@@ -353,10 +353,41 @@ document.addEventListener("click", event => {
 function isSignedIn() {
   return localStorage.getItem("mindfullSignedIn") === "true";
 }
+
+function readAccounts() {
+  try {
+    const accounts = JSON.parse(localStorage.getItem("mindfullAccounts") || "[]");
+    return Array.isArray(accounts) ? accounts : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveAccounts(accounts) {
+  localStorage.setItem("mindfullAccounts", JSON.stringify(accounts));
+}
+
+async function hashPassword(password) {
+  if (!window.crypto || !crypto.subtle) {
+    throw new Error("Secure password hashing is unavailable in this browser. Open the site using localhost or HTTPS.");
+  }
+  const bytes = new TextEncoder().encode(password);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+}
+
 function requireSignIn() {
   const next = encodeURIComponent(location.pathname.split("/").pop() + location.search);
   location.href = "auth.html?mode=signup&next=" + next;
 }
+
+function signOut() {
+  localStorage.removeItem("mindfullSignedIn");
+  localStorage.removeItem("mindfullUserEmail");
+  localStorage.removeItem("mindfullUserName");
+  location.reload();
+}
+
 function renderAccountBar() {
   const link = document.getElementById("headerAccountLink");
   if (!link) return;
@@ -365,21 +396,26 @@ function renderAccountBar() {
     link.href = "#signout";
     link.addEventListener("click", event => {
       event.preventDefault();
-      localStorage.removeItem("mindfullSignedIn");
-      localStorage.removeItem("mindfullUserEmail");
-      location.reload();
+      signOut();
     });
   } else {
     link.textContent = "Sign up / Log in";
     link.href = "auth.html?mode=signup";
   }
 }
+
 function renderAuthPage() {
   const root = document.getElementById("authPage");
   if (!root) return;
+
   const params = new URLSearchParams(location.search);
-  const next = params.get("next") || "index.html";
+  const requestedNext = params.get("next") || "index.html";
+  const nextUrl = new URL(requestedNext, location.href);
+  const next = nextUrl.origin === location.origin && !requestedNext.startsWith("//")
+    ? nextUrl.pathname.split("/").pop() + nextUrl.search + nextUrl.hash
+    : "index.html";
   const initialMode = params.get("mode") === "login" ? "login" : "signup";
+
   root.innerHTML = `<div class="auth-card">
     <a class="auth-back" href="index.html">← Back to browsing</a>
     <p class="eyebrow">WELCOME TO MINDFULL</p><h1 id="authTitle">${initialMode === "signup" ? "Make room for memories." : "Welcome back."}</h1>
@@ -393,38 +429,103 @@ function renderAuthPage() {
       <button class="button button-dark auth-submit" type="submit" id="authSubmit">${initialMode === "signup" ? "Create account →" : "Log in →"}</button>
       <p class="auth-status" id="authStatus" aria-live="polite"></p>
     </form>
-    <p class="auth-demo-note">Account access on this preview is demo-only and stored in this browser. Connect a secure authentication service before accepting real customer accounts or orders.</p>
+    <p class="auth-demo-note">Demo account details are saved only in this browser. Use the same browser and device to sign in again. This preview is not secure authentication for real customer accounts or payments.</p>
   </div>`;
+
   let mode = initialMode;
   const form = document.getElementById("accountForm");
+  const status = document.getElementById("authStatus");
+
   const setMode = nextMode => {
     mode = nextMode;
     const signup = mode === "signup";
-    document.querySelectorAll("[data-auth-mode]").forEach(button => button.classList.toggle("active", button.dataset.authMode === mode));
-    document.getElementById("accountTitle");
+    document.querySelectorAll("[data-auth-mode]").forEach(button => {
+      button.classList.toggle("active", button.dataset.authMode === mode);
+    });
     document.getElementById("authTitle").textContent = signup ? "Make room for memories." : "Welcome back.";
-    document.getElementById("authIntro").textContent = signup ? "Create an account to add keepsakes to your bag and prepare an order enquiry." : "Sign in to continue shopping your favourite keepsakes.";
+    document.getElementById("authIntro").textContent = signup
+      ? "Create an account to add keepsakes to your bag and prepare an order enquiry."
+      : "Sign in to continue shopping your favourite keepsakes.";
     document.getElementById("accountNameLabel").hidden = !signup;
     document.getElementById("accountName").hidden = !signup;
     document.getElementById("accountName").required = signup;
     document.getElementById("accountPassword").autocomplete = signup ? "new-password" : "current-password";
+    document.getElementById("accountPassword").placeholder = signup ? "At least 6 characters" : "Enter your password";
     document.getElementById("authSubmit").textContent = signup ? "Create account →" : "Log in →";
-    document.getElementById("authStatus").textContent = "";
+    status.textContent = "";
+    status.classList.remove("is-error");
   };
-  document.querySelectorAll("[data-auth-mode]").forEach(button => button.addEventListener("click", () => setMode(button.dataset.authMode)));
-  form.addEventListener("submit", event => {
+
+  document.querySelectorAll("[data-auth-mode]").forEach(button => {
+    button.addEventListener("click", () => setMode(button.dataset.authMode));
+  });
+
+  form.addEventListener("submit", async event => {
     event.preventDefault();
+    const name = document.getElementById("accountName").value.trim();
     const email = document.getElementById("accountEmail").value.trim().toLowerCase();
     const password = document.getElementById("accountPassword").value;
-    if (password.length < 6) return;
-    if (mode === "signup") {
-      localStorage.setItem("mindfullUserEmail", email);
-    } else if (localStorage.getItem("mindfullUserEmail") !== email) {
-      document.getElementById("authStatus").textContent = "No demo account found for this email. Please sign up first.";
+
+    status.classList.remove("is-error");
+    if (password.length < 6) {
+      status.textContent = "Please use a password with at least 6 characters.";
+      status.classList.add("is-error");
       return;
     }
-    localStorage.setItem("mindfullSignedIn", "true");
-    location.href = next;
+
+    const submit = document.getElementById("authSubmit");
+    submit.disabled = true;
+    submit.textContent = mode === "signup" ? "Creating account..." : "Checking details...";
+
+    try {
+      const accounts = readAccounts();
+      const existing = accounts.find(account => account.email === email);
+
+      if (mode === "signup") {
+        if (existing) {
+          status.textContent = "An account with this email already exists. Please log in instead.";
+          status.classList.add("is-error");
+          setMode("login");
+          return;
+        }
+
+        const passwordHash = await hashPassword(password);
+        accounts.push({
+          name,
+          email,
+          passwordHash,
+          createdAt: new Date().toISOString()
+        });
+        saveAccounts(accounts);
+      } else {
+        if (!existing) {
+          status.textContent = "No account found for this email on this browser. Please sign up first.";
+          status.classList.add("is-error");
+          return;
+        }
+
+        const passwordHash = await hashPassword(password);
+        if (passwordHash !== existing.passwordHash) {
+          status.textContent = "The password is incorrect. Please try again.";
+          status.classList.add("is-error");
+          return;
+        }
+      }
+
+      const account = mode === "signup" ? accounts.find(item => item.email === email) : existing;
+      localStorage.setItem("mindfullSignedIn", "true");
+      localStorage.setItem("mindfullUserEmail", account.email);
+      localStorage.setItem("mindfullUserName", account.name || "");
+      location.href = next;
+    } catch (error) {
+      status.textContent = error.message || "Something went wrong. Please try again.";
+      status.classList.add("is-error");
+    } finally {
+      submit.disabled = false;
+      if (document.body.contains(submit)) {
+        submit.textContent = mode === "signup" ? "Create account →" : "Log in →";
+      }
+    }
   });
 }
 
