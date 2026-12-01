@@ -1068,37 +1068,29 @@ body { background: #fff; }
 }
 
 
-/* Image proportion correction: keep homepage photography natural, never stretched */
-.hero {
-  min-height: 0;
-  align-items: stretch;
-}
-.hero-visual {
-  height: clamp(390px, 43vw, 590px);
-  min-height: 0;
-}
-.hero-visual .hero-slide {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
+/* Homepage image fix: preserve each source photo's natural proportions */
 .collection-card img,
 .bond-card img {
   display: block;
+  position: static;
   width: 100%;
+  max-width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  aspect-ratio: auto;
+  object-fit: contain;
   object-position: center;
+  transform: none;
+}
+.collection-card:hover img,
+.bond-card:hover img {
+  transform: none;
+  filter: none;
 }
 @media (max-width: 700px) {
-  .hero-visual {
-    height: 390px;
-    min-height: 390px;
-  }
   .collection-card img,
   .bond-card img {
-    aspect-ratio: 4 / 3;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
   }
 }
