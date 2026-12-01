@@ -556,3 +556,35 @@ body { background: #fff; color: var(--black); }
 @media (max-width: 700px) {
   .category-products .product-image { height: 320px; }
 }
+
+
+/* Category page heading — remove the large coloured hero panel */
+.page-hero {
+  padding: 48px 0 28px;
+  background: transparent;
+  color: var(--ink);
+}
+.page-hero .container {
+  background: transparent;
+}
+.page-hero .eyebrow {
+  color: var(--orange-deep);
+}
+.page-hero h1 {
+  color: var(--green-deep);
+}
+.page-hero h1 em {
+  color: #d8b879;
+}
+.page-hero .container > p:not(.eyebrow) {
+  color: var(--muted);
+}
+.page-hero .back-link {
+  margin-top: 18px;
+  color: var(--orange-deep);
+}
+@media (max-width: 700px) {
+  .page-hero {
+    padding: 38px 0 22px;
+  }
+}
