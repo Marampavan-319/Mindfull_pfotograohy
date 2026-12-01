@@ -171,7 +171,7 @@ function updateCartCount() {
 function renderTrustStrip() {
   const hero = document.querySelector(".page-hero");
   if (!hero || document.querySelector(".trust-strip")) return;
-  hero.insertAdjacentHTML("afterend", `<section class="trust-strip"><div class="container trust-strip-grid"><div><strong>15+ years</strong><span>Photography experience</span></div><div><strong>Made for memories</strong><span>Albums, frames and keepsakes</span></div><div><strong>Clear catalogue</strong><span>Product details and listed prices</span></div><div><strong>Personal enquiry</strong><span>Ask before confirming your order</span></div></div></section>`);
+  hero.insertAdjacentHTML("afterend", `<section class="trust-strip"><div class="container trust-strip-grid"><div><strong>15 years</strong><span>Photography experience</span></div><div><strong>Made for memories</strong><span>Albums, frames and keepsakes</span></div><div><strong>Clear catalogue</strong><span>Product details and listed prices</span></div><div><strong>Personal enquiry</strong><span>Ask before confirming your order</span></div></div></section>`);
 }
 function renderCart() {
   const root = document.getElementById("cartPage");
@@ -193,8 +193,8 @@ function renderCart() {
   document.getElementById("prepareOrder").addEventListener("click", () => { const panel=document.getElementById("checkoutPanel"); panel.hidden=false; panel.scrollIntoView({behavior:"smooth",block:"start"}); });
   document.getElementById("checkoutForm").addEventListener("submit", event => {
     event.preventDefault();
-    const orderItems = items.map(({product,quantity}) => `• ${product.name} × ${quantity} — ${product.priceLabel}`).join("\\n");
-    const message = [ "Hello MindFull Photography, I would like to enquire about this order:", orderItems, "Estimated priced subtotal: ₹" + total.toLocaleString("en-IN"), "Name: " + document.getElementById("orderName").value, "Phone: " + document.getElementById("orderPhone").value, "Notes: " + (document.getElementById("orderNotes").value || "None"), "Please confirm final price, availability and ordering details." ].join("\\n");
+    const orderItems = items.map(({product,quantity}) => `• ${product.name} × ${quantity} — ${product.priceLabel}`).join("\n");
+    const message = [ "Hello MindFull Photography, I would like to enquire about this order:", orderItems, "Estimated priced subtotal: ₹" + total.toLocaleString("en-IN"), "Name: " + document.getElementById("orderName").value, "Phone: " + document.getElementById("orderPhone").value, "Notes: " + (document.getElementById("orderNotes").value || "None"), "Please confirm final price, availability and ordering details." ].join("\n");
     document.getElementById("orderOutput").value=message;
     document.getElementById("orderMessage").hidden=false;
   });
