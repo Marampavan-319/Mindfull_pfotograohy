@@ -1289,7 +1289,7 @@ p.auth-status,
 }
 
 
-/* Bullet-list spacing and dot alignment — final override */
+/* Clean text lists: remove decorative bullets and keep lines neatly aligned. */
 ul.quick-points,
 ul.detail-list {
   list-style: none !important;
@@ -1298,28 +1298,19 @@ ul.detail-list {
 }
 ul.quick-points li,
 ul.detail-list li {
-  position: relative !important;
   display: block !important;
   margin: 0 !important;
-  padding: 1px 0 1px 16px !important;
-  line-height: 1.35 !important;
+  padding: 2px 0 !important;
+  line-height: 1.45 !important;
 }
 ul.quick-points li::marker,
-ul.detail-list li::marker {
-  content: "" !important;
-}
+ul.detail-list li::marker,
 ul.quick-points li::before,
 ul.detail-list li::before {
-  content: "" !important;
-  position: absolute !important;
-  left: 2px !important;
-  top: .72em !important;
-  width: 5px !important;
-  height: 5px !important;
-  border-radius: 50% !important;
-  background: var(--orange, #E8873A) !important;
+  content: none !important;
+  display: none !important;
 }
 ul.quick-points li + li,
 ul.detail-list li + li {
-  margin-top: 2px !important;
+  margin-top: 3px !important;
 }
