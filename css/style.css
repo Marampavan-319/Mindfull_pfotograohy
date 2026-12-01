@@ -1210,3 +1210,57 @@ p,
     line-height: 1.75;
   }
 }
+
+
+/* FINAL GLOBAL OVERRIDE: every paragraph element is 16px on every screen. */
+p,
+p.intro,
+p.hero-description,
+p.catalog-note,
+p.detail-description,
+p.auth-intro,
+p.auth-demo-note,
+p.auth-status,
+.footer-column p,
+.footer-brand p,
+.section-heading p,
+.intro p,
+.contact-inner p,
+.listing-heading p,
+.experience-copy p,
+.experience-points p,
+.checkout-panel p,
+.empty-state p,
+.enquiry-panel p,
+.bond-card p,
+.journey-step p {
+  font-size: 16px !important;
+  line-height: 1.8 !important;
+}
+
+@media (max-width: 700px) {
+  p,
+  p.intro,
+  p.hero-description,
+  p.catalog-note,
+  p.detail-description,
+  p.auth-intro,
+  p.auth-demo-note,
+  p.auth-status,
+  .footer-column p,
+  .footer-brand p,
+  .section-heading p,
+  .intro p,
+  .contact-inner p,
+  .listing-heading p,
+  .experience-copy p,
+  .experience-points p,
+  .checkout-panel p,
+  .empty-state p,
+  .enquiry-panel p,
+  .bond-card p,
+  .journey-step p {
+    font-size: 16px !important;
+    line-height: 1.75 !important;
+  }
+}
