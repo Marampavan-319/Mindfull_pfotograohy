@@ -212,3 +212,20 @@ a { color: inherit; }
   .enquiry-panel { grid-template-columns: 1fr; padding: 23px; }
   .prepared-message { grid-column: 1; }
 }
+
+
+/* Session 2 — catalogue usability */
+.combo-filter { row-gap: 10px; }
+.filter-button { border-radius: 2px; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+#catalogCount { margin: -12px 0 22px; }
+.product-card { min-width: 0; }
+.product-image img { background: var(--cream-deep); }
+.product-image img:not([src]), .detail-image img:not([src]) { visibility: hidden; }
+@media (max-width: 900px) {
+  .category-products .product-image { height: 250px; }
+}
+@media (max-width: 700px) {
+  .combo-filter { gap: 8px; }
+  .filter-button { padding: 9px 12px; }
+  #catalogCount { margin-top: 0; }
+}
