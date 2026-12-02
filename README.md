@@ -1,34 +1,77 @@
 # MindFull Photography
 
-Responsive multi-page product catalogue website built with HTML, CSS and vanilla JavaScript.
+Responsive multi-page photography catalogue, now being extended into a full-stack application.
 
-## Pages
+## Frontend pages
 - `index.html` — homepage and category navigation
-- `albums.html` — album styles and photo-count pricing
-- `frames.html` — photo frame sizes and prices
-- `calendars.html` — calendar products
-- `polaroids.html` — Polaroid print products
-- `combos.html` — family, friends, teacher, department and premium combos
-- `product.html?id=...` — product details and enquiry preparation
+- `albums.html`, `frames.html`, `calendars.html`, `polaroids.html` — product categories
+- `combos.html` — memory and gift collections
+- `product.html?id=...` — product details
+- `cart.html` — shopping cart
+- `auth.html` — demo account interface (frontend-only until backend authentication is implemented)
 
-## Run locally
-Open the folder in VS Code and use Live Server on `index.html`, or run:
+## Technology
+- Frontend: HTML, CSS and vanilla JavaScript
+- Backend: Node.js and Express
+- Database: MySQL
+- Database driver: mysql2
+- Environment configuration: dotenv
+
+## Requirements
+- Node.js 20 or later
+- npm
+- MySQL Server 8.0 or later
+- MySQL Workbench (recommended for running the schema)
+
+## Run the application locally
+
+### 1. Install Node dependencies
+Open PowerShell in the project folder:
+
 ```powershell
-py -m http.server 5500
+npm install
 ```
-Then visit http://localhost:5500.
 
-## Current scope
-- Separate category pages
-- Catalogue product and combo listings
-- Individual product detail view
-- Enquiry form that prepares a copyable message
-- Responsive navigation and layouts
+### 2. Create the local environment file
+Copy the example file:
 
-## Important catalogue notes
-- The supplied catalogue shows both ₹99 and ₹100 for 10 Polaroid photos; the site flags this for confirmation.
-- Album add-on prices are not listed in the catalogue.
-- The Journey Book is marked contact for price in selected combos.
-- The Teacher's Memories Combo 3 base price is not clearly shown.
-- The enquiry form currently prepares a message locally; it does not submit an order. Connect the official phone, email, WhatsApp or backend order endpoint before accepting live orders.
-- Product imagery is temporary remote imagery and should be replaced with company-approved photos.
+```powershell
+Copy-Item .env.example .env
+```
+
+Open `.env` and enter the username and password for your local MySQL installation. Do not commit this file or share its contents.
+
+### 3. Create the database and tables
+In MySQL Workbench, open `database/schema.sql` and execute the complete script.
+
+Alternatively, from a terminal with the MySQL client installed:
+
+```powershell
+mysql -u root -p < database/schema.sql
+```
+
+### 4. Start the Express server
+
+```powershell
+npm run dev
+```
+
+Open the website at http://localhost:3000.
+
+## Phase 1 API checks
+- API status: http://localhost:3000/api/health
+- MySQL status: http://localhost:3000/api/health/db
+
+The database health endpoint should return a successful response after MySQL is running, the schema has been imported, and the `.env` credentials are correct.
+
+## Current implementation status
+- Existing static frontend is preserved.
+- Express server and JSON API foundation are added.
+- MySQL connection pool is configured using environment variables.
+- Initial database schema includes users, products, orders, order items and enquiries.
+- Authentication, product APIs, persistent cart, order processing and payments are planned for later phases.
+
+## Important
+The existing browser-based demo login is not production authentication. Do not use it to protect real customer data or accept real payments. Backend authentication with secure password hashing and server-side sessions will be implemented in a later phase.
+
+Never commit `.env`, database passwords, API keys or other secrets.
