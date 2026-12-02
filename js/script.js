@@ -530,6 +530,29 @@ function renderAuthPage() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  const homepage = document.getElementById("home");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (homepage && !prefersReducedMotion && "IntersectionObserver" in window) {
+    const photoTargets = document.querySelectorAll("main img:not(.hero-slide), .hero-visual");
+    const photoObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const photo = entry.target;
+        photo.classList.add("photo-pop-in");
+        photo.addEventListener("animationend", () => {
+          photo.classList.remove("photo-pop-in", "is-photo-visible");
+          photo.style.animationDelay = "";
+        }, { once: true });
+        requestAnimationFrame(() => photo.classList.add("is-photo-visible"));
+        photoObserver.unobserve(photo);
+      });
+    }, { threshold: 0.15 });
+    photoTargets.forEach((photo, index) => {
+      photo.style.animationDelay = `${(index % 4) * 90}ms`;
+      photoObserver.observe(photo);
+    });
+  }
+
   const header = document.getElementById("siteHeader");
   const footer = document.getElementById("siteFooter");
   if (header) header.innerHTML = headerMarkup;
