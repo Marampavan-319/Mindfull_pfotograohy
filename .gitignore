@@ -11,6 +11,13 @@ logs/
 *.log
 npm-debug.log*
 
+# Local SQLite database
+database/*.db
+database/*.db-*
+
+# User uploaded images
+uploads/
+
 # OS and editor files
 .DS_Store
 Thumbs.db

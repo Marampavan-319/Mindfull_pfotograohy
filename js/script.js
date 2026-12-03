@@ -1,109 +1,113 @@
 // MindFull Photography — category browsing and product enquiry interactions
 const productImages = {
-  album: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=1000&q=85",
-  frame: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1000&q=85",
-  calendar: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1000&q=85",
-  polaroid: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1000&q=85",
-  combo: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1000&q=85"
+  album: "assets/images/collections/photo-albums.jpg",
+  albumPremium: "assets/images/memory-banner.jpg",
+  albumSignature: "assets/images/memories/memory-starter.jpg",
+  frame: "assets/images/collections/photo-frames.jpg",
+  frameWall: "assets/images/collections/photo-frames-wall.jpg",
+  calendar: "assets/images/collections/photo-calendars.jpg",
+  polaroid: "assets/images/collections/polaroids.jpg",
+  combo: "assets/images/collections/combo-bundle.jpg"
 };
-
 
 // Distinct imagery for each Family Memories package.
 const familyProductImages = {
-  mini: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1000&q=85",
-  memoryBox: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1000&q=85",
-  portrait: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=85",
-  generations: "https://images.unsplash.com/photo-1476231682828-37e571bc172f?auto=format&fit=crop&w=1000&q=85",
-  wall: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1000&q=85&sat=-35"
+  mini: "assets/images/memories/family-memories.jpg",
+  memoryBox: "assets/images/demo/memory-family.jpg",
+  portrait: "assets/images/memories/family-memories.jpg",
+  generations: "assets/images/demo/memory-family.jpg",
+  wall: "assets/images/collections/photo-frames-wall.jpg"
 };
 
-
- 
 // Individual product photography for Dad's Little Princess.
 const dadsPrincessImages = {
-  frame: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1000&q=85",
-  album: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1000&q=85",
-  calendar: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=85",
-  memoryBox: "https://images.unsplash.com/photo-1476231682828-37e571bc172f?auto=format&fit=crop&w=1000&q=85",
-  grand: "https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=1000&q=85"
+  frame: "assets/images/memories/dads-little-princess.jpg",
+  album: "assets/images/memories/dads-little-princess.jpg",
+  calendar: "assets/images/collections/photo-calendars.jpg",
+  memoryBox: "assets/images/memories/dads-little-princess.jpg",
+  grand: "assets/images/hero-keepsakes.jpg"
 };
 
 // Individual product photography for Teacher's Memories.
 const teacherMemoryImages = {
-  thankYou: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1000&q=85",
-  tribute: "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=1000&q=85",
-  album: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=85",
-  gratitude: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1000&q=85",
-  yearbook: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=85"
+  thankYou: "assets/images/memories/teachers-memories.jpg",
+  tribute: "assets/images/memories/teachers-memories.jpg",
+  album: "assets/images/collections/photo-albums.jpg",
+  gratitude: "assets/images/collections/photo-frames.jpg",
+  yearbook: "assets/images/memories/teachers-memories.jpg"
 };
 
-
- 
 // Individual product photography for Memory Starter.
 const memoryStarterImages = {
-  littleMoments: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1000&q=85",
-  everydayStories: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1000&q=85",
-  firstFrame: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=85",
-  photoDays: "https://images.unsplash.com/photo-1476231682828-37e571bc172f?auto=format&fit=crop&w=1000&q=85",
-  miniAlbum: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1000&q=85"
+  littleMoments: "assets/images/memories/memory-starter.jpg",
+  everydayStories: "assets/images/collections/combo-bundle.jpg",
+  firstFrame: "assets/images/collections/photo-frames.jpg",
+  photoDays: "assets/images/collections/photo-calendars.jpg",
+  miniAlbum: "assets/images/collections/photo-albums.jpg"
 };
 
 // Individual product photography for Friends Forever.
 const friendsForeverImages = {
-  bestie: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=85",
-  squad: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1000&q=85",
-  chapters: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=85",
-  memoryWall: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=1000&q=85",
-  reunion: "https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1000&q=85"
+  bestie: "assets/images/memories/friends-forever.jpg",
+  squad: "assets/images/memories/my-gang.jpg",
+  chapters: "assets/images/memories/friends-forever.jpg",
+  memoryWall: "assets/images/collections/photo-frames-wall.jpg",
+  reunion: "assets/images/demo/memory-birthday.jpg"
 };
 
 // Individual product photography for Timeless Memories.
 const timelessMemoryImages = {
-  classic: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85",
-  heirloom: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85",
-  gallery: "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=85",
-  legacy: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=85",
-  printbox: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85"
+  classic: "assets/images/memories/timeless-memories.jpg",
+  heirloom: "assets/images/demo/memory-wedding.jpg",
+  gallery: "assets/images/collections/photo-frames-wall.jpg",
+  legacy: "assets/images/memories/timeless-memories.jpg",
+  printbox: "assets/images/hero-keepsakes.jpg"
 };
 
 // Individual product photography for Department Chronicles.
 const departmentChroniclesImages = {
-  batchBook: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1000&q=85",
-  farewell: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1000&q=85",
-  campus: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=85",
-  squad: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1000&q=85",
-  finalBell: "https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=1000&q=85"
+  batchBook: "assets/images/memories/department-chronicles.jpg",
+  farewell: "assets/images/demo/memory-college.jpg",
+  campus: "assets/images/memories/my-gang.jpg",
+  squad: "assets/images/memories/department-chronicles.jpg",
+  finalBell: "assets/images/demo/memory-college.jpg"
 };
 
 // Individual product photography for Signature Collection.
 const signatureCollectionImages = {
-  luxeAlbum: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=1000&q=85",
-  grandKeepsake: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1000&q=85",
-  portraitSuite: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1000&q=85",
-  milestoneBox: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85",
-  archive: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=85"
+  luxeAlbum: "assets/images/hero-keepsakes.jpg",
+  grandKeepsake: "assets/images/memories/signature-collection.jpg",
+  portraitSuite: "assets/images/collections/combo-bundle.jpg",
+  milestoneBox: "assets/images/memory-banner.jpg",
+  archive: "assets/images/collections/photo-albums.jpg"
 };
 
 // Individual product photography for My Gang.
 const myGangImages = {
-  doubleFrame: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=85",
-  squadCelebration: "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1000&q=85",
-  polaroidParty: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=1000&q=85",
-  roommates: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1000&q=85",
-  roadTrip: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=85"
+  doubleFrame: "assets/images/memories/my-gang.jpg",
+  squadCelebration: "assets/images/demo/memory-birthday.jpg",
+  polaroidParty: "assets/images/collections/polaroids.jpg",
+  roommates: "assets/images/memories/friends-forever.jpg",
+  roadTrip: "assets/images/memories/my-gang.jpg"
 };
 
-const products = [
+function getAlbumImage(style) {
+  if (style === "A3 Premium") return productImages.albumPremium;
+  if (style === "Signature") return productImages.albumSignature;
+  return productImages.album;
+}
+
+const fallbackProducts = [
   // Albums — catalogue page 2
   ...[
     ["80","A4",2199],["80","A3 Premium",2799],["80","Signature",3299],
     ["100","A4",2399],["100","A3 Premium",2999],["100","Signature",3499],
     ["150","A4",2999],["150","A3 Premium",3699],["150","Signature",4099],
     ["200","A4",3799],["200","A3 Premium",4399],["200","Signature",4799]
-  ].map(([count,style,price]) => ({id:"album-"+count+"-"+style.toLowerCase().replaceAll(" ","-"),category:"albums",type:"album",name:count+" Photos · "+style+" Album",price,priceLabel:"₹"+price.toLocaleString("en-IN"),description:"A hardcover photo album for "+count+" photos in the "+style+" style.",details:["Photo count: "+count+" photos","Album style: "+style,"Catalogue price: ₹"+price.toLocaleString("en-IN")],image:productImages.album})),
+  ].map(([count,style,price]) => ({id:"album-"+count+"-"+style.toLowerCase().replaceAll(" ","-"),category:"albums",type:"album",name:count+" Photos · "+style+" Album",price,priceLabel:"₹"+price.toLocaleString("en-IN"),description:"A hardcover photo album for "+count+" photos in the "+style+" style.",details:["Photo count: "+count+" photos","Album style: "+style,"Catalogue price: ₹"+price.toLocaleString("en-IN")],image:getAlbumImage(style)})),
   // Frames — catalogue page 3
   {id:"frame-12x8",category:"frames",type:"frame",name:"12 × 8 Photo Frame",price:399,priceLabel:"₹399",description:"A 12 × 8 frame to display a favourite photograph.",details:["Frame size: 12 × 8","Catalogue price: ₹399"],image:productImages.frame},
-  {id:"frame-12x18",category:"frames",type:"frame",name:"12 × 18 Photo Frame",price:599,priceLabel:"₹599",description:"A larger 12 × 18 frame for a treasured photograph.",details:["Frame size: 12 × 18","Catalogue price: ₹599"],image:productImages.frame},
+  {id:"frame-12x18",category:"frames",type:"frame",name:"12 × 18 Photo Frame",price:599,priceLabel:"₹599",description:"A larger 12 × 18 frame for a treasured photograph.",details:["Frame size: 12 × 18","Catalogue price: ₹599"],image:productImages.frameWall},
   // Calendars — catalogue page 3; 6-page price not legible in extracted text, retained as catalogue-listed value from the provided pricing notes.
   {id:"calendar-3-page",category:"calendars",type:"calendar",name:"3-Page Photo Calendar",price:349,priceLabel:"₹349",description:"A three-page calendar featuring your selected photographs.",details:["Format: 3-page calendar","Catalogue price: ₹349"],image:productImages.calendar},
   {id:"calendar-6-page",category:"calendars",type:"calendar",name:"6-Page Photo Calendar",price:649,priceLabel:"₹649",description:"A six-page calendar featuring your selected photographs.",details:["Format: 6-page calendar","Catalogue price: ₹649"],image:productImages.calendar},
@@ -178,11 +182,58 @@ const products = [
 
 ];
 
-const headerMarkup = `<header class="site-header"><div class="container navbar"><a class="brand" href="index.html"><span class="brand-mark">M</span><span class="brand-copy"><strong>MINDFULL</strong><small>PHOTOGRAPHY</small></span></a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="primaryNav" aria-expanded="false"><span></span><span></span><span></span></button><nav class="nav-links" id="primaryNav"><a href="index.html">Home</a><a href="albums.html">Albums</a><a href="frames.html">Frames</a><a href="calendars.html">Calendars</a><a href="polaroids.html">Polaroids</a></nav><a class="cart-link" href="cart.html" aria-label="Shopping cart"><svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg><span id="cartCount">0</span></a><a class="header-cta" href="index.html#collections"><span class="header-cta-copy">Explore collections</span><span class="header-cta-icon" aria-hidden="true">↗</span></a><a class="header-account-link" id="headerAccountLink" href="auth.html?mode=signup">Sign up / Log in</a></div></header>`;
-const footerMarkup = `<footer class="site-footer"><div class="container footer-main"><div class="footer-brand"><a class="brand brand-footer" href="index.html"><span class="brand-mark">M</span><span class="brand-copy"><strong>MINDFULL</strong><small>PHOTOGRAPHY</small></span></a><p>Creating Smiles.<br>Preserving Relationships.</p></div><div class="footer-column"><h3>Explore</h3><a href="index.html">Home</a><a href="albums.html">Albums</a><a href="frames.html">Frames</a><a href="combos.html">Combo collections</a></div><div class="footer-column"><h3>More products</h3><a href="calendars.html">Calendars</a><a href="polaroids.html">Polaroids</a></div><div class="footer-column"><h3>Ordering</h3><p>Choose a product and prepare an enquiry from its details page. Official contact details can be connected when provided.</p></div></div><div class="container footer-bottom"><p>© <span id="currentYear"></span> MindFull Photography. All rights reserved.</p><p>Made for memories. ♡</p></div></footer>`;
+let catalogProducts = [...fallbackProducts];
+let currentUser = null;
+let cartState = {
+  items: [],
+  itemCount: 0,
+  subtotal: 0,
+  hasUnpricedItems: false
+};
+
+async function apiFetch(url, options = {}) {
+  const isFormData = typeof FormData !== "undefined" && options.body instanceof FormData;
+  const config = {
+    credentials: "same-origin",
+    headers: {
+      ...(options.body && !isFormData ? { "Content-Type": "application/json" } : {}),
+      ...(options.headers || {})
+    },
+    ...options
+  };
+
+  const response = await fetch(url, config);
+  let data = null;
+  try {
+    data = await response.json();
+  } catch {
+    data = null;
+  }
+
+  if (!response.ok) {
+    const error = new Error(data?.message || `Request failed (${response.status})`);
+    error.status = response.status;
+    error.data = data;
+    throw error;
+  }
+
+  return data;
+}
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+const headerMarkup = `<header class="site-header"><div class="container navbar"><a class="brand" href="index.html"><span class="brand-mark">M</span><span class="brand-copy"><strong>MINDFULL</strong><small>PHOTOGRAPHY</small></span></a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="primaryNav" aria-expanded="false"><span></span><span></span><span></span></button><nav class="nav-links" id="primaryNav"><a href="index.html">Home</a><a href="albums.html">Albums</a><a href="frames.html">Frames</a><a href="calendars.html">Calendars</a><a href="polaroids.html">Polaroids</a><a href="create-memory.html">Create Memory</a></nav><a class="cart-link" href="cart.html" aria-label="Shopping cart"><svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg><span id="cartCount">0</span></a><a class="header-cta" href="index.html#collections"><span class="header-cta-copy">Explore collections</span><span class="header-cta-icon" aria-hidden="true">↗</span></a><a class="header-account-link" id="headerAccountLink" href="auth.html?mode=signup">Sign up / Log in</a></div></header>`;
+const footerMarkup = `<footer class="site-footer"><div class="container footer-main"><div class="footer-brand"><a class="brand brand-footer" href="index.html"><span class="brand-mark">M</span><span class="brand-copy"><strong>MINDFULL</strong><small>PHOTOGRAPHY</small></span></a><p>Creating Smiles.<br>Preserving Relationships.</p></div><div class="footer-column"><h3>Explore</h3><a href="index.html">Home</a><a href="albums.html">Albums</a><a href="frames.html">Frames</a><a href="combos.html">Combo collections</a></div><div class="footer-column"><h3>More products</h3><a href="calendars.html">Calendars</a><a href="polaroids.html">Polaroids</a><a href="create-memory.html">Custom Memory Creator</a></div><div class="footer-column"><h3>Ordering</h3><p>Choose a product and submit an enquiry or order request directly through your account.</p></div></div><div class="container footer-bottom"><p>© <span id="currentYear"></span> MindFull Photography. All rights reserved.</p><p>Made for memories. ♡</p></div></footer>`;
 
 function productCard(product) {
-  return `<article class="product-card"><a class="product-image" href="product.html?id=${encodeURIComponent(product.id)}"><img src="${product.image || productImages[product.type] || productImages.combo}" alt="${product.name}"><span class="product-label">${product.type === "combo" ? "COMBO COLLECTION" : product.category.toUpperCase()}</span></a><div class="product-details"><p class="product-category">${product.category.toUpperCase()}</p><h3>${product.name}</h3><div class="product-meta"><strong>${product.priceLabel}</strong><a href="product.html?id=${encodeURIComponent(product.id)}">View details <span>↗</span></a></div><button class="add-cart-button" type="button" data-add-cart="${product.id}">Add to bag +</button></div></article>`;
+  return `<article class="product-card"><a class="product-image" href="product.html?id=${encodeURIComponent(product.id)}"><img src="${escapeHtml(product.image || productImages[product.type] || productImages.combo)}" alt="${escapeHtml(product.name)}"><span class="product-label">${product.type === "combo" ? "COMBO COLLECTION" : escapeHtml(product.category.toUpperCase())}</span></a><div class="product-details"><p class="product-category">${escapeHtml(product.category.toUpperCase())}</p><h3>${escapeHtml(product.name)}</h3><div class="product-meta"><strong>${escapeHtml(product.priceLabel)}</strong><a href="product.html?id=${encodeURIComponent(product.id)}">View details <span>↗</span></a></div><button class="add-cart-button" type="button" data-add-cart="${escapeHtml(product.id)}">Add to bag +</button></div></article>`;
 }
 function getComboCollection(product) {
   if (product.id.startsWith("dads-little-princess-")) return "dads-little-princess";
@@ -197,12 +248,28 @@ function getComboCollection(product) {
   return "other";
 }
 
-function renderCategory() {
+async function loadCatalog(category = null) {
+  try {
+    const query = category ? `?category=${encodeURIComponent(category)}` : "";
+    const data = await apiFetch(`/api/products${query}`);
+    if (Array.isArray(data?.products) && data.products.length > 0) {
+      if (category) {
+        return data.products;
+      }
+      catalogProducts = data.products;
+    }
+  } catch {
+    // Keep built-in catalogue if backend database is not yet seeded or reachable.
+  }
+  return category ? catalogProducts.filter(p => p.category === category) : catalogProducts;
+}
+
+async function renderCategory() {
   const filename = location.pathname.split("/").pop() || "index.html";
   const category = filename.replace(".html", "");
   const target = document.getElementById("categoryProducts");
   if (!target) return;
-  const list = products.filter(p => p.category === category);
+  const list = await loadCatalog(category);
   const count = document.getElementById("catalogCount");
   const renderList = items => {
     target.innerHTML = items.map(productCard).join("") || '<div class="empty-state"><h2>No products found</h2><p>Try another collection filter.</p></div>';
@@ -235,37 +302,77 @@ function renderCategory() {
     }
   }
 }
-function renderProduct() {
+async function renderProduct() {
   const root = document.getElementById("productDetail");
   if (!root) return;
   const id = new URLSearchParams(location.search).get("id");
-  const product = products.find(item => item.id === id);
+  let product = null;
+  if (id) {
+    try {
+      const data = await apiFetch(`/api/products/${encodeURIComponent(id)}`);
+      product = data?.product || null;
+    } catch {
+      product = catalogProducts.find(item => item.id === id) || null;
+    }
+  }
   if (!product) {
     root.innerHTML = '<div class="empty-state"><h1>Product not found</h1><p>Please return to a category and choose a product.</p><a class="button button-dark" href="index.html">Back to home</a></div>';
     return;
   }
   const price = product.priceLabel;
-  root.innerHTML = `<a class="back-link" href="${product.category}.html">← Back to ${product.category === "combos" ? "combo collections" : product.category}</a><div class="detail-grid"><div class="detail-image"><img src="${product.image || productImages[product.type] || productImages.combo}" alt="${product.name}"></div><div class="detail-copy"><p class="eyebrow">${product.category.toUpperCase()}</p><h1>${product.name}</h1><p class="detail-price">${price}</p><p class="detail-description">${product.description}</p><h2>What's included</h2><ul class="detail-list">${product.details.map(line => `<li>${line}</li>`).join("")}</ul><div class="detail-actions"><button class="button button-dark" id="addDetailCart" type="button">Add to bag +</button><button class="button button-gold" id="showEnquiry" type="button">Enquire about this <span>→</span></button></div><ul class="quick-points catalog-note"><li>Preview your enquiry message</li><li>Copy it to your device</li><li>Send it through the business's official contact channel</li></ul></div></div><section class="enquiry-panel" id="enquiryPanel" hidden><div><p class="eyebrow">LET'S MAKE IT YOURS</p><h2>Prepare your enquiry</h2><ul class="quick-points"><li>Enter your name and phone number</li><li>Add customisation requests if needed</li><li>Copy and send your enquiry</li></ul></div><form id="enquiryForm"><label for="customerName">Your name</label><input id="customerName" name="customerName" required placeholder="Enter your name"><label for="customerPhone">Phone number</label><input id="customerPhone" name="customerPhone" required inputmode="tel" placeholder="Enter your phone number"><label for="customerNote">Additional details (optional)</label><textarea id="customerNote" name="customerNote" rows="3" placeholder="Customization, quantity or questions"></textarea><button class="button button-dark" type="submit">Prepare enquiry message</button></form><div class="prepared-message" id="preparedMessage" hidden><label for="messageOutput">Your enquiry message</label><textarea id="messageOutput" rows="7" readonly></textarea><button class="button button-gold" id="copyEnquiry" type="button">Copy enquiry</button><p id="copyStatus" class="catalog-note" aria-live="polite"></p></div></section>`;
-  document.getElementById("addDetailCart").addEventListener("click", () => { addToCart(product.id); document.getElementById("addDetailCart").textContent = "Added to bag ✓"; });
+  root.innerHTML = `<a class="back-link" href="${escapeHtml(product.category)}.html">← Back to ${product.category === "combos" ? "combo collections" : escapeHtml(product.category)}</a><div class="detail-grid"><div class="detail-image"><img src="${escapeHtml(product.image || productImages[product.type] || productImages.combo)}" alt="${escapeHtml(product.name)}"></div><div class="detail-copy"><p class="eyebrow">${escapeHtml(product.category.toUpperCase())}</p><h1>${escapeHtml(product.name)}</h1><p class="detail-price">${escapeHtml(price)}</p><p class="detail-description">${escapeHtml(product.description)}</p><h2>What's included</h2><ul class="detail-list">${(product.details || []).map(line => `<li>${escapeHtml(line)}</li>`).join("")}</ul><div class="detail-actions"><button class="button button-dark" id="addDetailCart" type="button">Add to bag +</button><button class="button button-gold" id="showEnquiry" type="button">Enquire about this <span>→</span></button></div><ul class="quick-points catalog-note"><li>Submit your enquiry directly to MindFull Photography</li><li>Also get a formatted copy for WhatsApp or email</li></ul></div></div><section class="enquiry-panel" id="enquiryPanel" hidden><div><p class="eyebrow">LET'S MAKE IT YOURS</p><h2>Submit your enquiry</h2><ul class="quick-points"><li>Enter your contact details</li><li>Add customisation requests if needed</li><li>We save your enquiry and prepare a copy</li></ul></div><form id="enquiryForm"><label for="customerName">Your name</label><input id="customerName" name="customerName" required placeholder="Enter your name" value="${escapeHtml(currentUser?.name || "")}"><label for="customerEmail">Email address</label><input id="customerEmail" name="customerEmail" type="email" placeholder="you@example.com" value="${escapeHtml(currentUser?.email || "")}"><label for="customerPhone">Phone number</label><input id="customerPhone" name="customerPhone" required inputmode="tel" placeholder="Enter your phone number"><label for="customerNote">Additional details (optional)</label><textarea id="customerNote" name="customerNote" rows="3" placeholder="Customization, quantity or questions"></textarea><button class="button button-dark" id="submitEnquiryBtn" type="submit">Send enquiry</button><p id="enquirySubmitStatus" class="catalog-note" aria-live="polite"></p></form><div class="prepared-message" id="preparedMessage" hidden><label for="messageOutput">Your enquiry message</label><textarea id="messageOutput" rows="7" readonly></textarea><button class="button button-gold" id="copyEnquiry" type="button">Copy enquiry</button><p id="copyStatus" class="catalog-note" aria-live="polite"></p></div></section>`;
+  document.getElementById("addDetailCart").addEventListener("click", async () => {
+    const button = document.getElementById("addDetailCart");
+    const added = await addToCart(product.id);
+    if (added) button.textContent = "Added to bag ✓";
+  });
   document.getElementById("showEnquiry").addEventListener("click", () => {
     if (!isSignedIn()) { requireSignIn(); return; }
     const panel = document.getElementById("enquiryPanel");
     panel.hidden = false;
     panel.scrollIntoView({behavior:"smooth",block:"start"});
   });
-  document.getElementById("enquiryForm").addEventListener("submit", event => {
+  document.getElementById("enquiryForm").addEventListener("submit", async event => {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
+    const submitBtn = document.getElementById("submitEnquiryBtn");
+    const submitStatus = document.getElementById("enquirySubmitStatus");
+    const customerName = String(form.get("customerName") || "").trim();
+    const customerEmail = String(form.get("customerEmail") || "").trim();
+    const customerPhone = String(form.get("customerPhone") || "").trim();
+    const customerNote = String(form.get("customerNote") || "").trim();
     const message = [
       "Hello MindFull Photography, I would like to enquire about:",
       "Product: " + product.name,
       "Listed price: " + product.priceLabel,
-      "Name: " + form.get("customerName"),
-      "Phone: " + form.get("customerPhone"),
-      "Additional details: " + (form.get("customerNote") || "Not specified")
+      "Name: " + customerName,
+      "Phone: " + customerPhone,
+      "Additional details: " + (customerNote || "Not specified")
     ].join("\n");
-    document.getElementById("messageOutput").value = message;
-    document.getElementById("preparedMessage").hidden = false;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending enquiry...";
+    submitStatus.textContent = "";
+    try {
+      const response = await apiFetch("/api/enquiries", {
+        method: "POST",
+        body: JSON.stringify({
+          productSlug: product.id,
+          productName: product.name,
+          customerName,
+          customerEmail,
+          customerPhone,
+          message
+        })
+      });
+      submitStatus.textContent = `Enquiry #${response.enquiry.id} saved. We will get back to you soon.`;
+    } catch (error) {
+      submitStatus.textContent = error.message || "Could not save to server right now, but your message is ready to copy below.";
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Send enquiry";
+      document.getElementById("messageOutput").value = message;
+      document.getElementById("preparedMessage").hidden = false;
+    }
   });
   document.getElementById("copyEnquiry").addEventListener("click", async () => {
     const output = document.getElementById("messageOutput");
@@ -274,62 +381,200 @@ function renderProduct() {
   });
 }
 
-function readCart() {
-  try { return JSON.parse(localStorage.getItem("mindfullCart") || "[]"); }
-  catch { return []; }
+function updateCartCount() {
+  const count = cartState.itemCount || 0;
+  document.querySelectorAll("#cartCount").forEach(node => node.textContent = count);
 }
-function saveCart(cart) {
-  localStorage.setItem("mindfullCart", JSON.stringify(cart));
+async function refreshCart() {
+  if (!isSignedIn()) {
+    cartState = { items: [], itemCount: 0, subtotal: 0, hasUnpricedItems: false };
+    updateCartCount();
+    return cartState;
+  }
+  try {
+    const data = await apiFetch("/api/cart");
+    cartState = {
+      items: data.items || [],
+      itemCount: data.itemCount || 0,
+      subtotal: data.subtotal || 0,
+      hasUnpricedItems: Boolean(data.hasUnpricedItems)
+    };
+  } catch (error) {
+    if (error.status === 401) {
+      currentUser = null;
+      cartState = { items: [], itemCount: 0, subtotal: 0, hasUnpricedItems: false };
+    }
+  }
+  updateCartCount();
+  return cartState;
+}
+async function addToCart(productId) {
+  if (!isSignedIn()) { requireSignIn(); return false; }
+  try {
+    const data = await apiFetch("/api/cart", {
+      method: "POST",
+      body: JSON.stringify({ productId, quantity: 1 })
+    });
+    cartState = {
+      items: data.items || [],
+      itemCount: data.itemCount || 0,
+      subtotal: data.subtotal || 0,
+      hasUnpricedItems: Boolean(data.hasUnpricedItems)
+    };
+    updateCartCount();
+    return true;
+  } catch (error) {
+    if (error.status === 401) { requireSignIn(); return false; }
+    alert(error.message || "Could not add item to bag.");
+    return false;
+  }
+}
+async function updateCartItemQuantity(productId, quantity) {
+  const data = await apiFetch(`/api/cart/${encodeURIComponent(productId)}`, {
+    method: "PATCH",
+    body: JSON.stringify({ quantity })
+  });
+  cartState = {
+    items: data.items || [],
+    itemCount: data.itemCount || 0,
+    subtotal: data.subtotal || 0,
+    hasUnpricedItems: Boolean(data.hasUnpricedItems)
+  };
   updateCartCount();
 }
-function addToCart(productId) {
-  if (!isSignedIn()) { requireSignIn(); return; }
-  const product = products.find(item => item.id === productId);
-  if (!product) return;
-  const cart = readCart();
-  const existing = cart.find(item => item.id === productId);
-  if (existing) existing.quantity += 1;
-  else cart.push({id:product.id, quantity:1});
-  saveCart(cart);
-}
-function updateCartCount() {
-  const count = readCart().reduce((sum,item) => sum + item.quantity, 0);
-  document.querySelectorAll("#cartCount").forEach(node => node.textContent = count);
+async function removeCartItem(productId) {
+  const data = await apiFetch(`/api/cart/${encodeURIComponent(productId)}`, {
+    method: "DELETE"
+  });
+  cartState = {
+    items: data.items || [],
+    itemCount: data.itemCount || 0,
+    subtotal: data.subtotal || 0,
+    hasUnpricedItems: Boolean(data.hasUnpricedItems)
+  };
+  updateCartCount();
 }
 function renderTrustStrip() {
   const hero = document.querySelector(".page-hero");
   if (!hero || document.querySelector(".trust-strip")) return;
   hero.insertAdjacentHTML("afterend", `<section class="trust-strip"><div class="container trust-strip-grid"><div><strong>15 years</strong><span>Photography experience</span></div><div><strong>Made for memories</strong><span>Albums, frames and keepsakes</span></div><div><strong>Clear catalogue</strong><span>Product details and listed prices</span></div><div><strong>Personal enquiry</strong><span>Ask before confirming your order</span></div></div></section>`);
 }
-function renderCart() {
+function renderOrdersHistorySection(orders) {
+  if (!orders || !orders.length) return "";
+  return `<section class="checkout-panel" style="display:block;margin-top:32px;">
+    <p class="eyebrow">YOUR ACCOUNT ORDERS</p>
+    <h2>Recent order requests</h2>
+    <div class="cart-items" style="margin-top:16px;">
+      ${orders.map(order => `<article class="cart-item" style="grid-template-columns:1fr auto;align-items:start;">
+        <div class="cart-item-copy">
+          <p class="product-category">${escapeHtml(order.orderNumber)} · ${escapeHtml(order.status.toUpperCase())}</p>
+          <h2>₹${Number(order.totalAmount || 0).toLocaleString("en-IN")}</h2>
+          <div style="display:grid;gap:8px;margin-top:6px;">
+            ${order.items.map(i => `
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                ${i.previewImagePath ? `<img src="${escapeHtml(i.previewImagePath)}" alt="${escapeHtml(i.productName)}" style="width:48px;height:48px;object-fit:cover;border-radius:4px;">` : ""}
+                <div>
+                  <strong style="font-size:13px;color:var(--green-deep);">${escapeHtml(i.productName)} × ${i.quantity}</strong>
+                  ${i.customOptions?.summary ? `<p class="catalog-note" style="margin:2px 0 0;">${escapeHtml(i.customOptions.summary.join(" · "))}</p>` : ""}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+        <span class="catalog-note">${new Date(order.createdAt).toLocaleDateString("en-IN")}</span>
+      </article>`).join("")}
+    </div>
+  </section>`;
+}
+
+async function renderCart() {
   const root = document.getElementById("cartPage");
   if (!root) return;
-  if (!isSignedIn()) { root.innerHTML = `<div class="empty-state"><p class="eyebrow">MEMBERS CHECKOUT</p><h1>Sign in to continue.</h1><ul class="quick-points"><li>Browse all products without signing in</li><li>Sign up to add items to your bag</li><li>Prepare an order enquiry when ready</li></ul><a class="button button-dark" href="auth.html?mode=signup&next=cart.html">Sign up to continue →</a></div>`; return; }
-  const cart = readCart();
-  const items = cart.map(item => ({...item, product:products.find(p => p.id === item.id)})).filter(item => item.product);
+  if (!isSignedIn()) { root.innerHTML = `<div class="empty-state"><p class="eyebrow">MEMBERS CHECKOUT</p><h1>Sign in to continue.</h1><ul class="quick-points"><li>Browse all products without signing in</li><li>Sign up to save items in your bag</li><li>Submit an order enquiry when ready</li></ul><a class="button button-dark" href="auth.html?mode=signup&next=cart.html">Sign up to continue →</a></div>`; return; }
+
+  await refreshCart();
+  let pastOrders = [];
+  try {
+    const ordersRes = await apiFetch("/api/orders");
+    pastOrders = ordersRes.orders || [];
+  } catch {
+    pastOrders = [];
+  }
+
+  const items = cartState.items;
   if (!items.length) {
-    root.innerHTML = `<div class="empty-state"><p class="eyebrow">YOUR KEEPSAKES</p><h1>Your bag is waiting for a memory.</h1><p>Explore the collections and add something meaningful.</p><a class="button button-dark" href="combos.html">Explore collections →</a></div>`;
+    root.innerHTML = `<div class="empty-state"><p class="eyebrow">YOUR KEEPSAKES</p><h1>Your bag is waiting for a memory.</h1><p>Explore the collections or design a custom memory keepsake.</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;"><a class="button button-dark" href="combos.html">Explore collections →</a><a class="button button-gold" href="create-memory.html">Create custom memory +</a></div></div>${renderOrdersHistorySection(pastOrders)}`;
     return;
   }
-  const total = items.reduce((sum,item) => sum + (item.product.price == null ? 0 : item.product.price * item.quantity), 0);
-  const hasUnpriced = items.some(item => item.product.price == null);
-  root.innerHTML = `<div class="cart-layout"><div><div class="listing-heading"><h1>Your shopping bag</h1><p>${items.reduce((n,item)=>n+item.quantity,0)} item(s)</p></div><div class="cart-items">${items.map(({product,quantity}) => `<article class="cart-item"><img src="${product.image || productImages[product.type] || productImages.combo}" alt="${product.name}"><div class="cart-item-copy"><p class="product-category">${product.category.toUpperCase()}</p><h2>${product.name}</h2><strong>${product.priceLabel}</strong><div class="quantity-control"><button type="button" data-quantity="${product.id}" data-change="-1" aria-label="Decrease quantity">−</button><span>${quantity}</span><button type="button" data-quantity="${product.id}" data-change="1" aria-label="Increase quantity">+</button><button class="remove-item" type="button" data-remove="${product.id}">Remove</button></div></div><a class="cart-view-link" href="product.html?id=${encodeURIComponent(product.id)}">Details ↗</a></article>`).join("")}</div></div><aside class="cart-summary"><p class="eyebrow">ORDER SUMMARY</p><h2>Estimated total</h2><strong class="cart-total">₹${total.toLocaleString("en-IN")}</strong>${hasUnpriced ? '<ul class="quick-points catalog-note"><li>Some prices need confirmation</li><li>Unconfirmed prices are not included in the total</li></ul>' : ''}<ul class="quick-points catalog-note"><li>This is an enquiry, not a confirmed order</li><li>Availability and final price will be confirmed</li></ul><button class="button button-gold" id="prepareOrder" type="button">Prepare order enquiry →</button><a class="continue-link" href="combos.html">Continue exploring</a></aside></div><section class="checkout-panel" id="checkoutPanel" hidden><div><p class="eyebrow">ONE LAST STEP</p><h2>Prepare your order enquiry</h2><ul class="quick-points"><li>Enter your contact details</li><li>Review your order enquiry</li><li>Copy and send it to the business</li></ul></div><form id="checkoutForm"><label for="orderName">Your name</label><input id="orderName" required placeholder="Enter your name"><label for="orderPhone">Phone number</label><input id="orderPhone" required inputmode="tel" placeholder="Enter your phone number"><label for="orderNotes">Special instructions (optional)</label><textarea id="orderNotes" rows="3" placeholder="Photo preferences, quantities or questions"></textarea><button class="button button-dark" type="submit">Create order enquiry</button></form><div class="order-message" id="orderMessage" hidden><label for="orderOutput">Your order enquiry</label><textarea id="orderOutput" rows="12" readonly></textarea><button class="button button-gold" id="copyOrder" type="button">Copy order enquiry</button><p id="orderCopyStatus" class="catalog-note" aria-live="polite"></p></div></section>`;
-  root.querySelectorAll("[data-quantity]").forEach(button => button.addEventListener("click", () => {
-    const next = readCart().map(item => item.id === button.dataset.quantity ? {...item,quantity:item.quantity + Number(button.dataset.change)} : item).filter(item => item.quantity > 0);
-    saveCart(next); renderCart();
+  const total = cartState.subtotal;
+  const hasUnpriced = cartState.hasUnpricedItems;
+  root.innerHTML = `<div class="cart-layout"><div><div class="listing-heading"><h1>Your shopping bag</h1><p>${cartState.itemCount} item(s)</p></div><div class="cart-items">${items.map(({product,quantity}) => {
+    const isCustom = product.type === "custom" && product.customDesignId;
+    const itemHref = isCustom ? `create-memory.html?designId=${encodeURIComponent(product.customDesignId)}` : `product.html?id=${encodeURIComponent(product.id)}`;
+    const linkLabel = isCustom ? "Edit Design ↗" : "Details ↗";
+    const summaryMarkup = isCustom && Array.isArray(product.customSummary)
+      ? `<p class="catalog-note" style="margin:6px 0 0;">${escapeHtml(product.customSummary.join(" · "))}</p>`
+      : "";
+    return `<article class="cart-item"><img src="${escapeHtml(product.image || productImages[product.type] || productImages.combo)}" alt="${escapeHtml(product.name)}"><div class="cart-item-copy"><p class="product-category">${isCustom ? "CUSTOM MEMORY" : escapeHtml(product.category.toUpperCase())}</p><h2>${escapeHtml(product.name)}</h2><strong>${escapeHtml(product.priceLabel)}</strong>${summaryMarkup}<div class="quantity-control"><button type="button" data-quantity="${escapeHtml(product.id)}" data-next-qty="${quantity - 1}" aria-label="Decrease quantity">−</button><span>${quantity}</span><button type="button" data-quantity="${escapeHtml(product.id)}" data-next-qty="${quantity + 1}" aria-label="Increase quantity">+</button><button class="remove-item" type="button" data-remove="${escapeHtml(product.id)}">Remove</button></div></div><a class="cart-view-link" href="${itemHref}">${linkLabel}</a></article>`;
+  }).join("")}</div></div><aside class="cart-summary"><p class="eyebrow">ORDER SUMMARY</p><h2>Estimated total</h2><strong class="cart-total">₹${total.toLocaleString("en-IN")}</strong>${hasUnpriced ? '<ul class="quick-points catalog-note"><li>Some prices need confirmation</li><li>Unconfirmed prices are not included in the total</li></ul>' : ''}<ul class="quick-points catalog-note"><li>This saves your order enquiry to your account</li><li>Availability and final price will be confirmed</li></ul><button class="button button-gold" id="prepareOrder" type="button">Prepare order enquiry →</button><a class="continue-link" href="combos.html">Continue exploring</a><a class="continue-link" href="create-memory.html">Create another custom memory</a></aside></div><section class="checkout-panel" id="checkoutPanel" hidden><div><p class="eyebrow">ONE LAST STEP</p><h2>Submit your order enquiry</h2><ul class="quick-points"><li>Enter your contact details</li><li>Save your order request to your account</li><li>Copy a summary if needed</li></ul></div><form id="checkoutForm"><label for="orderName">Your name</label><input id="orderName" required placeholder="Enter your name" value="${escapeHtml(currentUser?.name || "")}"><label for="orderEmail">Email address</label><input id="orderEmail" type="email" required placeholder="you@example.com" value="${escapeHtml(currentUser?.email || "")}"><label for="orderPhone">Phone number</label><input id="orderPhone" required inputmode="tel" placeholder="Enter your phone number"><label for="orderAddress">Delivery address (optional)</label><textarea id="orderAddress" rows="2" placeholder="Street, city, pincode"></textarea><label for="orderNotes">Special instructions (optional)</label><textarea id="orderNotes" rows="3" placeholder="Photo preferences, quantities or questions"></textarea><button class="button button-dark" id="submitOrderBtn" type="submit">Submit order enquiry</button><p id="orderSubmitStatus" class="catalog-note" aria-live="polite"></p></form><div class="order-message" id="orderMessage" hidden><label for="orderOutput">Your saved order enquiry</label><textarea id="orderOutput" rows="12" readonly></textarea><button class="button button-gold" id="copyOrder" type="button">Copy order enquiry</button><p id="orderCopyStatus" class="catalog-note" aria-live="polite"></p></div></section>${renderOrdersHistorySection(pastOrders)}`;
+  root.querySelectorAll("[data-quantity]").forEach(button => button.addEventListener("click", async () => {
+    button.disabled = true;
+    try {
+      await updateCartItemQuantity(button.dataset.quantity, Number(button.dataset.nextQty));
+      await renderCart();
+    } catch (error) {
+      alert(error.message || "Could not update quantity.");
+      button.disabled = false;
+    }
   }));
-  root.querySelectorAll("[data-remove]").forEach(button => button.addEventListener("click", () => { saveCart(readCart().filter(item => item.id !== button.dataset.remove)); renderCart(); }));
+  root.querySelectorAll("[data-remove]").forEach(button => button.addEventListener("click", async () => {
+    button.disabled = true;
+    try {
+      await removeCartItem(button.dataset.remove);
+      await renderCart();
+    } catch (error) {
+      alert(error.message || "Could not remove item.");
+      button.disabled = false;
+    }
+  }));
   document.getElementById("prepareOrder").addEventListener("click", () => {
     const panel = document.getElementById("checkoutPanel");
     panel.hidden = false;
     panel.scrollIntoView({behavior:"smooth",block:"start"});
   });
-  document.getElementById("checkoutForm").addEventListener("submit", event => {
+  document.getElementById("checkoutForm").addEventListener("submit", async event => {
     event.preventDefault();
-    const orderItems = items.map(({product,quantity}) => `• ${product.name} × ${quantity} — ${product.priceLabel}`).join("\n");
-    const message = [ "Hello MindFull Photography, I would like to enquire about this order:", orderItems, "Estimated priced subtotal: ₹" + total.toLocaleString("en-IN"), "Name: " + document.getElementById("orderName").value, "Phone: " + document.getElementById("orderPhone").value, "Notes: " + (document.getElementById("orderNotes").value || "None"), "Please confirm final price, availability and ordering details." ].join("\n");
-    document.getElementById("orderOutput").value=message;
-    document.getElementById("orderMessage").hidden=false;
+    const submitBtn = document.getElementById("submitOrderBtn");
+    const statusEl = document.getElementById("orderSubmitStatus");
+    const customerName = document.getElementById("orderName").value.trim();
+    const customerEmail = document.getElementById("orderEmail").value.trim();
+    const customerPhone = document.getElementById("orderPhone").value.trim();
+    const shippingAddress = document.getElementById("orderAddress").value.trim();
+    const notes = document.getElementById("orderNotes").value.trim();
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting order...";
+    statusEl.textContent = "";
+
+    try {
+      const response = await apiFetch("/api/orders", {
+        method: "POST",
+        body: JSON.stringify({ customerName, customerEmail, customerPhone, shippingAddress, notes })
+      });
+      const order = response.order;
+      const orderItems = order.items.map(item => `• ${item.productName} × ${item.quantity} — ${item.priceLabel}${item.customOptions?.summary ? ` (${item.customOptions.summary.join("; ")})` : ""}`).join("\n");
+      const message = [ `Hello MindFull Photography, I submitted order enquiry ${order.orderNumber}:`, orderItems, "Estimated priced subtotal: ₹" + Number(order.totalAmount || 0).toLocaleString("en-IN"), "Name: " + order.customerName, "Email: " + order.customerEmail, "Phone: " + order.customerPhone, "Notes: " + (order.notes || "None"), "Please confirm final price, availability and ordering details." ].join("\n");
+      cartState = { items: [], itemCount: 0, subtotal: 0, hasUnpricedItems: false };
+      updateCartCount();
+      statusEl.textContent = `Order enquiry ${order.orderNumber} saved to your account!`;
+      document.getElementById("orderOutput").value = message;
+      document.getElementById("orderMessage").hidden = false;
+    } catch (error) {
+      statusEl.textContent = error.message || "Could not submit order enquiry. Please try again.";
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit order enquiry";
+    }
   });
   document.getElementById("copyOrder").addEventListener("click", async () => {
     const output=document.getElementById("orderOutput");
@@ -337,43 +582,34 @@ function renderCart() {
     catch { output.select(); document.execCommand("copy"); document.getElementById("orderCopyStatus").textContent="Select and copy the order enquiry."; }
   });
 }
-document.addEventListener("click", event => {
+document.addEventListener("click", async event => {
   const button=event.target.closest("[data-add-cart]");
   if (!button) return;
   if (!isSignedIn()) { requireSignIn(); return; }
-  addToCart(button.dataset.addCart);
   const original=button.textContent;
-  button.textContent="Added ✓";
   button.disabled=true;
-  setTimeout(()=>{button.textContent=original;button.disabled=false;},1200);
+  button.textContent="Adding...";
+  const added = await addToCart(button.dataset.addCart);
+  if (added) {
+    button.textContent="Added ✓";
+    setTimeout(()=>{button.textContent=original;button.disabled=false;},1200);
+  } else {
+    button.textContent=original;
+    button.disabled=false;
+  }
 });
 
-
-
 function isSignedIn() {
-  return localStorage.getItem("mindfullSignedIn") === "true";
+  return Boolean(currentUser);
 }
 
-function readAccounts() {
+async function initAuthState() {
   try {
-    const accounts = JSON.parse(localStorage.getItem("mindfullAccounts") || "[]");
-    return Array.isArray(accounts) ? accounts : [];
+    const data = await apiFetch("/api/auth/me");
+    currentUser = data?.authenticated ? data.user : null;
   } catch {
-    return [];
+    currentUser = null;
   }
-}
-
-function saveAccounts(accounts) {
-  localStorage.setItem("mindfullAccounts", JSON.stringify(accounts));
-}
-
-async function hashPassword(password) {
-  if (!window.crypto || !crypto.subtle) {
-    throw new Error("Secure password hashing is unavailable in this browser. Open the site using localhost or HTTPS.");
-  }
-  const bytes = new TextEncoder().encode(password);
-  const digest = await crypto.subtle.digest("SHA-256", bytes);
-  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
 }
 
 function requireSignIn() {
@@ -381,18 +617,35 @@ function requireSignIn() {
   location.href = "auth.html?mode=signup&next=" + next;
 }
 
-function signOut() {
-  localStorage.removeItem("mindfullSignedIn");
-  localStorage.removeItem("mindfullUserEmail");
-  localStorage.removeItem("mindfullUserName");
+async function signOut() {
+  try {
+    await apiFetch("/api/auth/logout", { method: "POST" });
+  } catch {
+    // Clear local state regardless of network response.
+  }
+  currentUser = null;
+  cartState = { items: [], itemCount: 0, subtotal: 0, hasUnpricedItems: false };
   location.reload();
 }
 
 function renderAccountBar() {
   const link = document.getElementById("headerAccountLink");
   if (!link) return;
+  const existingAdminLink = document.getElementById("headerAdminLink");
+  if (existingAdminLink) existingAdminLink.remove();
+
   if (isSignedIn()) {
-    link.textContent = "Sign out";
+    if (currentUser.role === "admin") {
+      const adminLink = document.createElement("a");
+      adminLink.id = "headerAdminLink";
+      adminLink.className = "header-admin-link";
+      adminLink.href = "admin.html";
+      adminLink.textContent = "Admin";
+      link.parentNode.insertBefore(adminLink, link);
+    }
+
+    const firstName = (currentUser.name || "").trim().split(/\s+/)[0];
+    link.textContent = firstName ? `Sign out (${firstName})` : "Sign out";
     link.href = "#signout";
     link.addEventListener("click", event => {
       event.preventDefault();
@@ -419,7 +672,7 @@ function renderAuthPage() {
   root.innerHTML = `<div class="auth-card">
     <a class="auth-back" href="index.html">← Back to browsing</a>
     <p class="eyebrow">WELCOME TO MINDFULL</p><h1 id="authTitle">${initialMode === "signup" ? "Make room for memories." : "Welcome back."}</h1>
-    <p class="auth-intro" id="authIntro">${initialMode === "signup" ? "Create an account to add keepsakes to your bag and prepare an order enquiry." : "Sign in to continue shopping your favourite keepsakes."}</p>
+    <p class="auth-intro" id="authIntro">${initialMode === "signup" ? "Create an account to save your shopping bag and submit order enquiries." : "Sign in to continue shopping your favourite keepsakes."}</p>
     <div class="auth-tabs"><button type="button" data-auth-mode="signup" class="${initialMode === "signup" ? "active" : ""}">Sign up</button><button type="button" data-auth-mode="login" class="${initialMode === "login" ? "active" : ""}">Log in</button></div>
     <form id="accountForm">
       <label for="accountName" id="accountNameLabel" ${initialMode === "login" ? "hidden" : ""}>Your name</label>
@@ -429,7 +682,7 @@ function renderAuthPage() {
       <button class="button button-dark auth-submit" type="submit" id="authSubmit">${initialMode === "signup" ? "Create account →" : "Log in →"}</button>
       <p class="auth-status" id="authStatus" aria-live="polite"></p>
     </form>
-    <ul class="quick-points auth-demo-note"><li>Demo account stays in this browser only</li><li>Use the same device to sign in again</li><li>Not for real customer accounts or payments</li></ul>
+    <ul class="quick-points auth-demo-note"><li>Your bag and enquiries stay saved to your account</li><li>Passwords are securely hashed on the server</li><li>Sign in from any device with your email and password</li></ul>
   </div>`;
 
   let mode = initialMode;
@@ -444,7 +697,7 @@ function renderAuthPage() {
     });
     document.getElementById("authTitle").textContent = signup ? "Make room for memories." : "Welcome back.";
     document.getElementById("authIntro").textContent = signup
-      ? "Create an account to add keepsakes to your bag and prepare an order enquiry."
+      ? "Create an account to save your shopping bag and submit order enquiries."
       : "Sign in to continue shopping your favourite keepsakes.";
     document.getElementById("accountNameLabel").hidden = !signup;
     document.getElementById("accountName").hidden = !signup;
@@ -478,48 +731,23 @@ function renderAuthPage() {
     submit.textContent = mode === "signup" ? "Creating account..." : "Checking details...";
 
     try {
-      const accounts = readAccounts();
-      const existing = accounts.find(account => account.email === email);
+      const endpoint = mode === "signup" ? "/api/auth/register" : "/api/auth/login";
+      const payload = mode === "signup" ? { name, email, password } : { email, password };
+      const data = await apiFetch(endpoint, {
+        method: "POST",
+        body: JSON.stringify(payload)
+      });
 
-      if (mode === "signup") {
-        if (existing) {
-          status.textContent = "An account with this email already exists. Please log in instead.";
-          status.classList.add("is-error");
-          setMode("login");
-          return;
-        }
-
-        const passwordHash = await hashPassword(password);
-        accounts.push({
-          name,
-          email,
-          passwordHash,
-          createdAt: new Date().toISOString()
-        });
-        saveAccounts(accounts);
-      } else {
-        if (!existing) {
-          status.textContent = "No account found for this email on this browser. Please sign up first.";
-          status.classList.add("is-error");
-          return;
-        }
-
-        const passwordHash = await hashPassword(password);
-        if (passwordHash !== existing.passwordHash) {
-          status.textContent = "The password is incorrect. Please try again.";
-          status.classList.add("is-error");
-          return;
-        }
-      }
-
-      const account = mode === "signup" ? accounts.find(item => item.email === email) : existing;
-      localStorage.setItem("mindfullSignedIn", "true");
-      localStorage.setItem("mindfullUserEmail", account.email);
-      localStorage.setItem("mindfullUserName", account.name || "");
+      currentUser = data.user;
       location.href = next;
     } catch (error) {
       status.textContent = error.message || "Something went wrong. Please try again.";
       status.classList.add("is-error");
+      if (error.status === 409 && mode === "signup") {
+        setMode("login");
+        status.textContent = error.message;
+        status.classList.add("is-error");
+      }
     } finally {
       submit.disabled = false;
       if (document.body.contains(submit)) {
@@ -529,7 +757,7 @@ function renderAuthPage() {
   });
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
   const homepage = document.getElementById("home");
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (homepage && !prefersReducedMotion && "IntersectionObserver" in window) {
@@ -558,9 +786,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (header) header.innerHTML = headerMarkup;
   if (footer) footer.innerHTML = footerMarkup;
   renderTrustStrip();
-  renderAccountBar();
-  renderAuthPage();
-  updateCartCount();
   const menuToggle = document.getElementById("menuToggle");
   const primaryNav = document.getElementById("primaryNav");
   if (menuToggle && primaryNav) {
@@ -573,7 +798,441 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   const year = document.getElementById("currentYear");
   if (year) year.textContent = new Date().getFullYear();
-  renderCategory();
-  renderProduct();
-  renderCart();
+
+  await initAuthState();
+  renderAccountBar();
+  renderAuthPage();
+  await refreshCart();
+  await Promise.all([
+    renderCategory(),
+    renderProduct(),
+    renderCart(),
+    initMemoriesGallery(),
+    initReviewsSection()
+  ]);
 });
+
+function formatDisplayDate(value) {
+  if (!value) return "";
+  const parsed = new Date(String(value).replace(" ", "T") + (String(value).includes("T") ? "" : "Z"));
+  if (Number.isNaN(parsed.getTime())) return String(value);
+  return parsed.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+}
+
+function renderStarsString(rating) {
+  const filled = Math.min(5, Math.max(0, Math.round(Number(rating) || 0)));
+  return "★".repeat(filled) + "☆".repeat(5 - filled);
+}
+
+function getInitials(name) {
+  const parts = String(name || "M").trim().split(/\s+/);
+  return parts.slice(0, 2).map(p => p[0]?.toUpperCase() || "").join("") || "M";
+}
+
+function openModal(modalId) {
+  const modal = document.getElementById(modalId);
+  if (!modal) return;
+  modal.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal(modalId) {
+  const modal = document.getElementById(modalId);
+  if (!modal) return;
+  modal.hidden = true;
+  if (!document.querySelector(".modal-backdrop:not([hidden])")) {
+    document.body.style.overflow = "";
+  }
+}
+
+document.addEventListener("click", event => {
+  const closeBtn = event.target.closest("[data-close-modal]");
+  if (closeBtn) {
+    closeModal(closeBtn.dataset.closeModal);
+    return;
+  }
+  const backdrop = event.target.classList?.contains("modal-backdrop") ? event.target : null;
+  if (backdrop && backdrop.id) {
+    closeModal(backdrop.id);
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape") return;
+  const openModals = document.querySelectorAll(".modal-backdrop:not([hidden])");
+  openModals.forEach(modal => closeModal(modal.id));
+});
+
+function bindImagePreview(inputId, previewId) {
+  const input = document.getElementById(inputId);
+  const preview = document.getElementById(previewId);
+  if (!input || !preview) return;
+  input.addEventListener("change", () => {
+    const file = input.files && input.files[0];
+    if (!file) {
+      preview.hidden = true;
+      preview.innerHTML = "";
+      return;
+    }
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      preview.hidden = false;
+      preview.innerHTML = '<p class="form-status is-error">Please choose a JPG, PNG, or WebP image.</p>';
+      input.value = "";
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      preview.hidden = false;
+      preview.innerHTML = '<p class="form-status is-error">Image must be 5 MB or smaller.</p>';
+      input.value = "";
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    preview.hidden = false;
+    preview.innerHTML = `<img src="${url}" alt="Selected photograph preview">`;
+  });
+}
+
+async function populateProductSelects() {
+  const list = await loadCatalog();
+  const optionsHtml = '<option value="">Choose a product or collection</option>' +
+    list.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join("");
+  ["memoryProduct", "reviewProduct"].forEach(id => {
+    const select = document.getElementById(id);
+    if (select) select.innerHTML = optionsHtml;
+  });
+}
+
+async function initMemoriesGallery() {
+  const grid = document.getElementById("memoriesGrid");
+  if (!grid) return;
+
+  let activeCategory = "all";
+  let memoriesCache = [];
+
+  async function loadAndRenderMemories(category = "all") {
+    activeCategory = category;
+    try {
+      const query = category && category !== "all" ? `?category=${encodeURIComponent(category)}` : "";
+      const data = await apiFetch(`/api/memories${query}`);
+      memoriesCache = data.memories || [];
+
+      if (!memoriesCache.length) {
+        grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;padding:40px 0;"><h3>No memories in this category yet</h3><p>Be the first to share a story for this occasion.</p></div>';
+        return;
+      }
+
+      grid.innerHTML = memoriesCache.map(memory => `
+        <article class="memory-card">
+          <div class="memory-photo-wrap">
+            <img src="${escapeHtml(memory.imagePath)}" alt="${escapeHtml(memory.title)} — ${escapeHtml(memory.customerName)}">
+            <span class="memory-category-tag">${escapeHtml(memory.category)}</span>
+          </div>
+          <div class="memory-card-body">
+            <div class="memory-card-top">
+              <span class="memory-customer">${escapeHtml(memory.customerName)}</span>
+              ${memory.isDemo ? '<span class="demo-badge">Demo Showcase</span>' : ''}
+            </div>
+            <h3>${escapeHtml(memory.title)}</h3>
+            <p class="memory-desc">${escapeHtml(memory.description)}</p>
+            <div class="memory-card-footer">
+              <span class="memory-product-pill">${escapeHtml(memory.productName)}</span>
+              <button class="view-story-btn" type="button" data-view-story="${memory.id}">View Story →</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    } catch {
+      grid.innerHTML = '<p class="catalog-note">Could not load customer memories right now.</p>';
+    }
+  }
+
+  async function loadMyMemories() {
+    const box = document.getElementById("myMemoriesBox");
+    if (!box || !isSignedIn()) return;
+    try {
+      const data = await apiFetch("/api/memories/mine");
+      const list = data.memories || [];
+      if (!list.length) {
+        box.hidden = true;
+        return;
+      }
+      box.hidden = false;
+      box.innerHTML = `
+        <h3>Your Submitted Memories</h3>
+        <div class="submission-status-list">
+          ${list.map(m => `
+            <div class="submission-status-item">
+              <div>
+                <strong>${escapeHtml(m.title)}</strong>
+                <span class="catalog-note" style="margin-left:8px;">${escapeHtml(m.category)} · ${escapeHtml(m.productName)}</span>
+              </div>
+              <span class="status-pill status-${escapeHtml(m.status)}">${escapeHtml(m.status)}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    } catch {
+      box.hidden = true;
+    }
+  }
+
+  const filters = document.getElementById("memoryFilters");
+  filters?.addEventListener("click", event => {
+    const button = event.target.closest("[data-memory-category]");
+    if (!button) return;
+    filters.querySelectorAll("button").forEach(btn => {
+      const active = btn === button;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    loadAndRenderMemories(button.dataset.memoryCategory);
+  });
+
+  grid.addEventListener("click", async event => {
+    const btn = event.target.closest("[data-view-story]");
+    if (!btn) return;
+    const id = Number(btn.dataset.viewStory);
+    let memory = memoriesCache.find(m => m.id === id);
+    try {
+      const res = await apiFetch(`/api/memories/${id}`);
+      if (res?.memory) memory = res.memory;
+    } catch {
+      // Fallback to cached memory item if already loaded.
+    }
+    if (!memory) return;
+
+    const modalBody = document.getElementById("storyModalBody");
+    modalBody.innerHTML = `
+      <img class="story-detail-photo" src="${escapeHtml(memory.imagePath)}" alt="${escapeHtml(memory.title)}">
+      <p class="eyebrow">${escapeHtml(memory.category.toUpperCase())}</p>
+      <h2 id="storyModalTitle">${escapeHtml(memory.title)}</h2>
+      <div class="story-detail-meta">
+        <span class="review-product-tag">By ${escapeHtml(memory.customerName)}</span>
+        <span class="review-product-tag">${escapeHtml(memory.productName)}</span>
+        ${memory.isDemo ? '<span class="demo-badge">Sample Showcase · Demo</span>' : ''}
+        <span class="review-date">${escapeHtml(formatDisplayDate(memory.createdAt))}</span>
+      </div>
+      <p style="margin-bottom:20px;">${escapeHtml(memory.description)}</p>
+      ${memory.productSlug ? `<a class="button button-dark" href="product.html?id=${encodeURIComponent(memory.productSlug)}">Explore ${escapeHtml(memory.productName)} ↗</a>` : ""}
+    `;
+    openModal("storyModal");
+  });
+
+  const shareBtn = document.getElementById("openShareMemoryBtn");
+  shareBtn?.addEventListener("click", async () => {
+    if (!isSignedIn()) {
+      location.href = "auth.html?mode=login&next=" + encodeURIComponent("index.html#customer-memories");
+      return;
+    }
+    await populateProductSelects();
+    const nameInput = document.getElementById("memoryCustomerName");
+    if (nameInput) nameInput.value = currentUser.name || "";
+    document.getElementById("memoryFormStatus").textContent = "";
+    document.getElementById("memoryFormStatus").classList.remove("is-error");
+    openModal("memoryModal");
+  });
+
+  bindImagePreview("memoryPhoto", "memoryPhotoPreview");
+
+  const form = document.getElementById("shareMemoryForm");
+  form?.addEventListener("submit", async event => {
+    event.preventDefault();
+    const statusEl = document.getElementById("memoryFormStatus");
+    const submitBtn = document.getElementById("submitMemoryBtn");
+    const formData = new FormData(form);
+
+    statusEl.classList.remove("is-error");
+    statusEl.textContent = "";
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Uploading memory...";
+
+    try {
+      const data = await apiFetch("/api/memories", {
+        method: "POST",
+        body: formData
+      });
+      statusEl.textContent = data.message || "Submitted for admin approval!";
+      form.reset();
+      document.getElementById("memoryCustomerName").value = currentUser?.name || "";
+      const preview = document.getElementById("memoryPhotoPreview");
+      if (preview) { preview.hidden = true; preview.innerHTML = ""; }
+      await loadMyMemories();
+      await loadAndRenderMemories(activeCategory);
+    } catch (error) {
+      statusEl.textContent = error.message || "Could not submit memory.";
+      statusEl.classList.add("is-error");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit memory for approval →";
+    }
+  });
+
+  await Promise.all([loadAndRenderMemories("all"), loadMyMemories()]);
+}
+
+async function initReviewsSection() {
+  const grid = document.getElementById("reviewsGrid");
+  const summaryCard = document.getElementById("ratingSummaryCard");
+  if (!grid || !summaryCard) return;
+
+  async function loadAndRenderReviews() {
+    try {
+      const data = await apiFetch("/api/reviews");
+      const reviews = data.reviews || [];
+      const avg = Number(data.averageRating || 0);
+      const total = Number(data.totalReviews || 0);
+      const breakdown = data.ratingBreakdown || { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+
+      summaryCard.innerHTML = `
+        <div class="rating-score-block">
+          <span class="eyebrow">OVERALL RATING</span>
+          <strong class="rating-big-score">${total > 0 ? avg.toFixed(1) : "—"}</strong>
+          <div class="rating-stars" aria-label="Average rating ${avg} out of 5">${renderStarsString(avg)}</div>
+          <span class="review-date">Based on ${total} approved review${total === 1 ? "" : "s"}</span>
+        </div>
+        <div class="rating-bars">
+          ${[5, 4, 3, 2, 1].map(star => {
+            const count = Number(breakdown[star] || 0);
+            const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+            return `
+              <div class="rating-bar-row">
+                <span>${star} ★</span>
+                <div class="rating-bar-track"><div class="rating-bar-fill" style="width:${pct}%"></div></div>
+                <span>${count}</span>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+
+      if (!reviews.length) {
+        grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;padding:30px 0;"><h3>No reviews yet</h3><p>Share your experience after receiving your MindFull keepsake.</p></div>';
+        return;
+      }
+
+      grid.innerHTML = reviews.map(review => `
+        <article class="review-card">
+          <div class="review-header">
+            ${review.avatarUrl
+              ? `<img class="review-avatar" src="${escapeHtml(review.avatarUrl)}" alt="${escapeHtml(review.customerName)}">`
+              : `<div class="review-avatar review-avatar-initials" aria-hidden="true">${escapeHtml(getInitials(review.customerName))}</div>`}
+            <div class="review-author-meta">
+              <strong>${escapeHtml(review.customerName)}</strong>
+              <span class="review-date">${escapeHtml(formatDisplayDate(review.createdAt))}</span>
+            </div>
+            ${review.isDemo ? '<span class="demo-badge">Demo Review</span>' : '<span class="status-pill status-approved">Customer</span>'}
+          </div>
+          <div class="review-rating-row">
+            <span class="review-stars" aria-label="${review.rating} out of 5 stars">${renderStarsString(review.rating)}</span>
+            <a class="review-product-tag" href="product.html?id=${encodeURIComponent(review.productSlug)}" style="text-decoration:none;">${escapeHtml(review.productName)}</a>
+          </div>
+          <p>${escapeHtml(review.reviewText)}</p>
+          ${review.photoPath ? `<img class="review-photo-thumb" src="${escapeHtml(review.photoPath)}" alt="Customer keepsake photo for ${escapeHtml(review.productName)}">` : ""}
+        </article>
+      `).join("");
+    } catch {
+      grid.innerHTML = '<p class="catalog-note">Could not load customer reviews right now.</p>';
+    }
+  }
+
+  async function loadMyReviews() {
+    const box = document.getElementById("myReviewsBox");
+    if (!box || !isSignedIn()) return;
+    try {
+      const data = await apiFetch("/api/reviews/mine");
+      const list = data.reviews || [];
+      if (!list.length) {
+        box.hidden = true;
+        return;
+      }
+      box.hidden = false;
+      box.innerHTML = `
+        <h3>Your Submitted Reviews</h3>
+        <div class="submission-status-list">
+          ${list.map(r => `
+            <div class="submission-status-item">
+              <div>
+                <strong>${escapeHtml(r.productName)}</strong>
+                <span class="review-stars" style="margin-left:8px;font-size:13px;">${renderStarsString(r.rating)}</span>
+              </div>
+              <span class="status-pill status-${escapeHtml(r.status)}">${escapeHtml(r.status)}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    } catch {
+      box.hidden = true;
+    }
+  }
+
+  const starButtons = document.querySelectorAll("#reviewModal [data-star]");
+  const ratingInput = document.getElementById("reviewRating");
+  const starText = document.getElementById("starPickerText");
+
+  function setSelectedRating(value) {
+    const num = Math.min(5, Math.max(1, Number(value) || 5));
+    if (ratingInput) ratingInput.value = String(num);
+    if (starText) starText.textContent = `${num} out of 5 star${num === 1 ? "" : "s"}`;
+    starButtons.forEach(btn => {
+      const star = Number(btn.dataset.star);
+      btn.classList.toggle("is-selected", star <= num);
+    });
+  }
+
+  starButtons.forEach(btn => {
+    btn.addEventListener("click", () => setSelectedRating(btn.dataset.star));
+  });
+
+  const writeBtn = document.getElementById("openWriteReviewBtn");
+  writeBtn?.addEventListener("click", async () => {
+    if (!isSignedIn()) {
+      location.href = "auth.html?mode=login&next=" + encodeURIComponent("index.html#customer-reviews");
+      return;
+    }
+    await populateProductSelects();
+    const nameInput = document.getElementById("reviewCustomerName");
+    if (nameInput) nameInput.value = currentUser.name || "";
+    setSelectedRating(5);
+    document.getElementById("reviewFormStatus").textContent = "";
+    document.getElementById("reviewFormStatus").classList.remove("is-error");
+    openModal("reviewModal");
+  });
+
+  bindImagePreview("reviewPhoto", "reviewPhotoPreview");
+
+  const form = document.getElementById("writeReviewForm");
+  form?.addEventListener("submit", async event => {
+    event.preventDefault();
+    const statusEl = document.getElementById("reviewFormStatus");
+    const submitBtn = document.getElementById("submitReviewBtn");
+    const formData = new FormData(form);
+
+    statusEl.classList.remove("is-error");
+    statusEl.textContent = "";
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting review...";
+
+    try {
+      const data = await apiFetch("/api/reviews", {
+        method: "POST",
+        body: formData
+      });
+      statusEl.textContent = data.message || "Submitted for admin approval!";
+      form.reset();
+      document.getElementById("reviewCustomerName").value = currentUser?.name || "";
+      setSelectedRating(5);
+      const preview = document.getElementById("reviewPhotoPreview");
+      if (preview) { preview.hidden = true; preview.innerHTML = ""; }
+      await loadMyReviews();
+      await loadAndRenderReviews();
+    } catch (error) {
+      statusEl.textContent = error.message || "Could not submit review.";
+      statusEl.classList.add("is-error");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit review for approval →";
+    }
+  });
+
+  await Promise.all([loadAndRenderReviews(), loadMyReviews()]);
+}

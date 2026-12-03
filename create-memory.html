@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Design your own personalised photo frame, collage, text and keepsake with MindFull Photography's Custom Memory Creator.">
+  <title>Custom Memory Creator | MindFull Photography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261203-1">
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main class="creator-page">
+    <section class="page-hero creator-hero">
+      <div class="container">
+        <p class="eyebrow">PERSONALISE EVERY DETAIL</p>
+        <h1>Custom Memory <em>Creator</em></h1>
+        <ul class="quick-points">
+          <li>Choose your frame style, shape, size and border</li>
+          <li>Upload multiple photos and crop, resize or rotate them live</li>
+          <li>Add names, dates, quotes and decorations, then save or add to bag</li>
+        </ul>
+        <a class="back-link" href="index.html">← Back to home</a>
+      </div>
+    </section>
+
+    <section class="creator-workspace">
+      <div class="container">
+        <div class="creator-auth-banner" id="creatorAuthBanner" hidden>
+          <div>
+            <strong>Designing as guest</strong>
+            <p class="catalog-note" style="margin:2px 0 0;">You can preview the studio freely. Sign in or create an account to upload personal photos and save or order your custom memory.</p>
+          </div>
+          <a class="button button-gold" href="auth.html?mode=signup&next=create-memory.html">Sign up / Log in →</a>
+        </div>
+
+        <div class="creator-shell">
+          <!-- Left: Step-by-step customisation controls -->
+          <div class="creator-controls-panel">
+            <div class="creator-steps-nav" id="creatorStepsNav" role="tablist" aria-label="Customisation steps">
+              <button type="button" class="creator-step-tab active" data-step="frame" role="tab" aria-selected="true"><span>1</span> Frame</button>
+              <button type="button" class="creator-step-tab" data-step="background" role="tab" aria-selected="false"><span>2</span> Background</button>
+              <button type="button" class="creator-step-tab" data-step="photos" role="tab" aria-selected="false"><span>3</span> Photos</button>
+              <button type="button" class="creator-step-tab" data-step="text" role="tab" aria-selected="false"><span>4</span> Text &amp; Decor</button>
+              <button type="button" class="creator-step-tab" data-step="review" role="tab" aria-selected="false"><span>5</span> Save &amp; Order</button>
+            </div>
+
+            <!-- Step 1: Frame -->
+            <div class="creator-step-pane" data-pane="frame">
+              <div class="control-group">
+                <label class="control-label">Frame Shape</label>
+                <div class="option-chips" id="frameShapeOptions"></div>
+              </div>
+              <div class="control-group">
+                <label class="control-label">Frame Size</label>
+                <div class="option-chips" id="frameSizeOptions"></div>
+              </div>
+              <div class="control-group">
+                <label class="control-label">Frame Style</label>
+                <div class="option-chips" id="frameStyleOptions"></div>
+              </div>
+              <div class="control-group">
+                <label class="control-label">Border / Mat Style</label>
+                <div class="option-chips" id="borderStyleOptions"></div>
+              </div>
+              <div class="step-nav-footer">
+                <button type="button" class="button button-dark" data-goto-step="background">Next: Background →</button>
+              </div>
+            </div>
+
+            <!-- Step 2: Background -->
+            <div class="creator-step-pane" data-pane="background" hidden>
+              <div class="control-group">
+                <label class="control-label">Background Type</label>
+                <div class="option-chips" id="bgTypeOptions"></div>
+              </div>
+              <div class="control-group">
+                <label class="control-label" id="bgSwatchesLabel">Choose Style / Preset</label>
+                <div class="bg-swatch-grid" id="bgPresetSwatches"></div>
+              </div>
+              <div class="control-group" id="customColorGroup">
+                <label class="control-label" for="customBgColor">Custom Solid Colour</label>
+                <div class="color-picker-row">
+                  <input type="color" id="customBgColor" value="#F7F5EF">
+                  <span id="customBgColorHex" class="catalog-note" style="margin:0;">#F7F5EF</span>
+                </div>
+              </div>
+              <div class="step-nav-footer">
+                <button type="button" class="button button-gold" data-goto-step="frame">← Frame</button>
+                <button type="button" class="button button-dark" data-goto-step="photos">Next: Photos →</button>
+              </div>
+            </div>
+
+            <!-- Step 3: Photos & Layout -->
+            <div class="creator-step-pane" data-pane="photos" hidden>
+              <div class="control-group">
+                <label class="control-label">Photo Layout</label>
+                <div class="option-chips" id="layoutOptions"></div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="creatorPhotoInput">Upload Your Photographs (JPG, PNG, WebP · up to 6)</label>
+                <div class="upload-dropzone" id="uploadDropzone">
+                  <input type="file" id="creatorPhotoInput" multiple accept="image/jpeg,image/png,image/webp">
+                  <p><strong>Choose multiple photos</strong> or drag &amp; drop them here</p>
+                  <span class="catalog-note" style="margin:0;" id="uploadPhotoStatus"></span>
+                </div>
+                <div class="uploaded-tray" id="uploadedPhotosTray"></div>
+              </div>
+
+              <div class="control-group photo-inspector" id="photoInspector" hidden>
+                <div class="inspector-header">
+                  <label class="control-label" style="margin:0;">Edit Selected Photo</label>
+                  <button type="button" class="admin-btn admin-btn-delete" id="removeSelectedPhotoBtn">Remove</button>
+                </div>
+                <div class="inspector-grid">
+                  <div>
+                    <label for="photoCropAspect">Crop Ratio</label>
+                    <select id="photoCropAspect">
+                      <option value="original">Fill Slot</option>
+                      <option value="1:1">1:1 Square</option>
+                      <option value="4:3">4:3 Landscape</option>
+                      <option value="3:4">3:4 Portrait</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="photoZoom">Crop Zoom (<span id="photoZoomVal">1.0×</span>)</label>
+                    <input type="range" id="photoZoom" min="1" max="2.5" step="0.05" value="1">
+                  </div>
+                  <div>
+                    <label for="photoCropX">Crop Pan X</label>
+                    <input type="range" id="photoCropX" min="0" max="100" step="1" value="50">
+                  </div>
+                  <div>
+                    <label for="photoCropY">Crop Pan Y</label>
+                    <input type="range" id="photoCropY" min="0" max="100" step="1" value="50">
+                  </div>
+                  <div>
+                    <label for="photoRotation">Rotate (<span id="photoRotVal">0°</span>)</label>
+                    <input type="range" id="photoRotation" min="-180" max="180" step="5" value="0">
+                  </div>
+                  <div>
+                    <label for="photoScale">Size / Scale (<span id="photoScaleVal">100%</span>)</label>
+                    <input type="range" id="photoScale" min="0.4" max="1.6" step="0.05" value="1">
+                  </div>
+                </div>
+                <div class="quick-rotate-row">
+                  <button type="button" class="admin-btn" id="rotateLeftBtn">↺ Rotate -90°</button>
+                  <button type="button" class="admin-btn" id="rotateRightBtn">↻ Rotate +90°</button>
+                  <button type="button" class="admin-btn" id="centerPhotoBtn">Center Photo</button>
+                </div>
+                <p class="catalog-note" style="margin:8px 0 0;">Tip: In Freeform Collage, drag any photo directly on the preview canvas to reposition it.</p>
+              </div>
+
+              <div class="step-nav-footer">
+                <button type="button" class="button button-gold" data-goto-step="background">← Background</button>
+                <button type="button" class="button button-dark" data-goto-step="text">Next: Text &amp; Decor →</button>
+              </div>
+            </div>
+
+            <!-- Step 4: Text & Decorations -->
+            <div class="creator-step-pane" data-pane="text" hidden>
+              <div class="control-group">
+                <label class="control-label" for="newTextValue">Add Name, Date or Quote</label>
+                <div class="text-preset-row">
+                  <button type="button" class="filter-button" data-quote-preset="Our Forever Story">Our Forever Story</button>
+                  <button type="button" class="filter-button" data-quote-preset="Happy Birthday!">Happy Birthday!</button>
+                  <button type="button" class="filter-button" data-quote-preset="Family First · 2026">Family First · 2026</button>
+                  <button type="button" class="filter-button" data-quote-preset="Best Friends Forever">Best Friends Forever</button>
+                </div>
+                <div class="add-text-row">
+                  <input type="text" id="newTextValue" maxlength="160" placeholder="Enter name, date or personal quote…">
+                  <button type="button" class="button button-dark" id="addTextBtn">Add Text +</button>
+                </div>
+              </div>
+
+              <div class="control-group photo-inspector" id="textInspector" hidden>
+                <div class="inspector-header">
+                  <label class="control-label" style="margin:0;">Edit Selected Text</label>
+                  <button type="button" class="admin-btn admin-btn-delete" id="removeSelectedTextBtn">Remove</button>
+                </div>
+                <input type="text" id="editTextContent" maxlength="160">
+                <div class="inspector-grid" style="margin-top:10px;">
+                  <div>
+                    <label for="editTextFont">Font Style</label>
+                    <select id="editTextFont">
+                      <option value="Playfair Display">Playfair Display (Serif)</option>
+                      <option value="DM Sans">DM Sans (Modern)</option>
+                      <option value="Georgia">Georgia Classic</option>
+                      <option value="cursive">Handwritten Script</option>
+                      <option value="monospace">Typewriter Mono</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="editTextSize">Font Size (<span id="editTextSizeVal">24px</span>)</label>
+                    <input type="range" id="editTextSize" min="14" max="54" step="1" value="24">
+                  </div>
+                  <div>
+                    <label for="editTextColor">Text Colour</label>
+                    <input type="color" id="editTextColor" value="#18382D">
+                  </div>
+                </div>
+                <p class="catalog-note" style="margin:8px 0 0;">Drag text directly on the live preview to position it anywhere.</p>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Add Stickers &amp; Decorative Elements</label>
+                <div class="sticker-palette" id="stickerPalette"></div>
+              </div>
+
+              <div class="control-group photo-inspector" id="stickerInspector" hidden>
+                <div class="inspector-header">
+                  <label class="control-label" style="margin:0;">Edit Selected Sticker</label>
+                  <button type="button" class="admin-btn admin-btn-delete" id="removeSelectedStickerBtn">Remove</button>
+                </div>
+                <div class="inspector-grid">
+                  <div>
+                    <label for="editStickerSize">Size (<span id="editStickerSizeVal">34px</span>)</label>
+                    <input type="range" id="editStickerSize" min="18" max="80" step="2" value="34">
+                  </div>
+                  <div>
+                    <label for="editStickerRotation">Rotate (<span id="editStickerRotVal">0°</span>)</label>
+                    <input type="range" id="editStickerRotation" min="-180" max="180" step="5" value="0">
+                  </div>
+                  <div>
+                    <label for="editStickerColor">Accent Colour</label>
+                    <input type="color" id="editStickerColor" value="#E8873A">
+                  </div>
+                </div>
+              </div>
+
+              <div class="step-nav-footer">
+                <button type="button" class="button button-gold" data-goto-step="photos">← Photos</button>
+                <button type="button" class="button button-dark" data-goto-step="review">Next: Save &amp; Order →</button>
+              </div>
+            </div>
+
+            <!-- Step 5: Review, Save & Add to Bag -->
+            <div class="creator-step-pane" data-pane="review" hidden>
+              <div class="control-group">
+                <label class="control-label" for="designTitleInput">Design Title</label>
+                <input type="text" id="designTitleInput" maxlength="160" value="My Custom Memory" placeholder="Give your memory design a name">
+              </div>
+
+              <div class="control-group price-breakdown-box">
+                <label class="control-label">Price Breakdown</label>
+                <ul class="breakdown-list" id="priceBreakdownList"></ul>
+                <div class="breakdown-total">
+                  <strong>Estimated Total</strong>
+                  <strong id="reviewTotalPrice">₹0</strong>
+                </div>
+              </div>
+
+              <div class="review-action-buttons">
+                <button type="button" class="button button-dark" id="saveDesignBtn">Save Design to Account</button>
+                <button type="button" class="button button-gold" id="addDesignToCartBtn">Save &amp; Add to Bag +</button>
+              </div>
+              <p class="form-status" id="creatorSaveStatus" aria-live="polite"></p>
+              <div id="creatorCartSuccessLink" hidden style="margin-top:10px;">
+                <a class="text-link dark-link" href="cart.html" style="margin-top:0;">View Bag &amp; Checkout →</a>
+              </div>
+
+              <div class="step-nav-footer">
+                <button type="button" class="button button-gold" data-goto-step="text">← Text &amp; Decor</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live Interactive Preview -->
+          <div class="creator-preview-panel">
+            <div class="preview-toolbar">
+              <div class="preview-history-btns">
+                <button type="button" class="admin-btn" id="undoBtn" disabled>↶ Undo</button>
+                <button type="button" class="admin-btn" id="redoBtn" disabled>↷ Redo</button>
+                <button type="button" class="admin-btn" id="resetBtn">Reset</button>
+              </div>
+              <div class="preview-price-pill">
+                <span>Live Price</span>
+                <strong id="livePriceBadge">₹0</strong>
+              </div>
+            </div>
+
+            <div class="preview-stage-wrapper">
+              <div class="design-frame-outer" id="designFrameOuter">
+                <div class="design-mat-inner" id="designMatInner">
+                  <div class="design-canvas-surface" id="designCanvasSurface"></div>
+                </div>
+              </div>
+            </div>
+
+            <p class="catalog-note" id="previewCaption" style="text-align:center;margin-top:14px;">Click any photo, text or sticker on the preview to select, edit or drag it.</p>
+          </div>
+        </div>
+
+        <!-- Saved Designs for Signed-in Customers -->
+        <section class="saved-designs-section" id="savedDesignsSection" hidden>
+          <div class="listing-heading">
+            <div>
+              <p class="eyebrow">YOUR STUDIO LIBRARY</p>
+              <h2>Saved Custom Designs</h2>
+            </div>
+          </div>
+          <div class="memories-grid" id="savedDesignsGrid"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="js/script.js"></script>
+  <script src="js/creator.js"></script>
+</body>
+</html>
